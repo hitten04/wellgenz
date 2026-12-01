@@ -120,24 +120,6 @@ ul {
   transform: translateY(0)
 }
 
-.eyebrow {
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: 1.8px;
-  font-weight: 600;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 9px
-}
-
-.eyebrow>span:first-child {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--violet)
-}
-
 .wordmark {
   font-size: 29px;
   font-weight: 650;
@@ -223,10 +205,6 @@ ul {
 
 .section-heading {
   max-width: 620px
-}
-
-.section-heading .eyebrow {
-  margin-bottom: 22px
 }
 
 .section-heading h2 {
@@ -368,10 +346,6 @@ ul {
 .hero-copy {
   position: relative;
   z-index: 2
-}
-
-.hero-copy .eyebrow {
-  margin-bottom: 28px
 }
 
 h1 {
@@ -1104,14 +1078,6 @@ h1>span {
   color: #c4abd8
 }
 
-.heading-light .eyebrow {
-  color: #c6b7d5
-}
-
-.heading-light .eyebrow>span:first-child {
-  background: #c4abd8
-}
-
 .heading-light .section-description {
   color: #bdb3c8;
   max-width: 490px
@@ -1636,16 +1602,6 @@ h1>span {
   color: #f5f0f8
 }
 
-.cta-card>.eyebrow {
-  justify-content: center;
-  color: #c8b9d5;
-  position: relative
-}
-
-.cta-card>.eyebrow>span:first-child {
-  background: #c6a9de
-}
-
 .cta-card h2 {
   font-size: clamp(33px, 4vw, 49px);
   line-height: 1.2;
@@ -1808,10 +1764,6 @@ h1>span {
   gap: 17px
 }
 
-.footer-contact>.eyebrow {
-  font-size: 9px
-}
-
 .footer-contact>a {
   font-size: 16px;
   letter-spacing: -.5px;
@@ -1860,11 +1812,6 @@ h1>span {
   font-size: 14px;
   line-height: 1.9;
   margin-top: 22px
-}
-
-.legal-page .eyebrow {
-  color: var(--violet);
-  font-size: 10px
 }
 
 .legal-page h2 {
@@ -2075,11 +2022,6 @@ h1>span {
   h1 {
     font-size: clamp(44px, 6.4vw, 60px);
     letter-spacing: -2.6px
-  }
-
-  .hero-copy .eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.1px
   }
 
   .hero-description {
@@ -2443,20 +2385,11 @@ h1>span {
     gap: 6px
   }
 
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.25px
-  }
-
   .hero-grid {
     grid-template-columns: 1fr;
     padding-top: 16px;
     padding-bottom: 22px;
     gap: 22px
-  }
-
-  .hero-copy .eyebrow {
-    margin-bottom: 24px
   }
 
   h1 {
@@ -2599,10 +2532,6 @@ h1>span {
   .section-heading h2 {
     font-size: 36px;
     letter-spacing: -1.6px
-  }
-
-  .section-heading .eyebrow {
-    margin-bottom: 19px
   }
 
   .section-description {
@@ -2983,11 +2912,6 @@ h1>span {
   .cta-card {
     padding: 53px 18px;
     border-radius: 10px
-  }
-
-  .cta-card .eyebrow {
-    font-size: 8px;
-    letter-spacing: 1px
   }
 
   .cta-card h2 {
@@ -5721,24 +5645,6 @@ body:has(.product-pages) .site-header {
   width: 100%
 }
 
-.journey-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 1.2px;
-  color: #7d6099;
-  padding-left: 20px
-}
-
-.journey-eyebrow>span {
-  width: 5px;
-  height: 5px;
-  background: #ae7cce;
-  border-radius: 50%
-}
-
 .journey-visual .diagram-scene {
   height: 600px;
   perspective: 1100px;
@@ -6315,12 +6221,6 @@ body:has(.product-pages) .site-header {
   .journey-visual .diagram-scene {
     height: 510px
   }
-
-  .journey-eyebrow {
-    font-size: 7px;
-    letter-spacing: .8px;
-    padding-left: 0
-  }
 }
 
 @media(max-width:959px) {
@@ -6330,11 +6230,6 @@ body:has(.product-pages) .site-header {
 
   .journey-visual .diagram-scene {
     height: 390px
-  }
-
-  .journey-eyebrow {
-    font-size: 6px;
-    letter-spacing: .5px
   }
 
   .journey-visual figcaption {
@@ -6351,12 +6246,6 @@ body:has(.product-pages) .site-header {
     height: 390px
   }
 
-  .journey-eyebrow {
-    justify-content: center;
-    font-size: 6px;
-    letter-spacing: .8px
-  }
-
   .journey-visual figcaption {
     font-size: 10px
   }
@@ -6369,10 +6258,6 @@ body:has(.product-pages) .site-header {
 
   .journey-visual .diagram-scene {
     height: 325px
-  }
-
-  .journey-eyebrow {
-    font-size: 5px
   }
 
   .journey-visual figcaption {
@@ -6954,13 +6839,6 @@ body:has(.product-pages) .site-header {
   --muted: #62596e
 }
 
-.eyebrow,
-.hero-copy .eyebrow,
-.cta-card .eyebrow {
-  font-size: 12px;
-  letter-spacing: 1.2px
-}
-
 .desktop-nav a,
 .nav-login {
   font-size: 14px
@@ -7039,7 +6917,6 @@ body:has(.product-pages) .site-header {
   line-height: 1.7
 }
 
-.footer-contact>.eyebrow,
 .feature-tag,
 .benefit-panel>.micro-label {
   font-size: 11px

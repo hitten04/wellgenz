@@ -32,9 +32,6 @@ export function HeroDiagram() {
 
   return (
     <figure className="hero-diagram journey-visual">
-      <div className="journey-eyebrow">
-        <span /> A LITTLE INTELLIGENCE. A LOT OF POSSIBILITY.
-      </div>
       <div
         className="diagram-scene"
         onPointerMove={follow}

@@ -15,24 +15,36 @@ import { Reveal } from "@/components/reveal";
 import { HomeMotion } from "@/components/home-motion";
 import { HomeFaq } from "@/components/home-faq";
 import { ProductProgress } from "@/components/product-motion";
+import { JsonLd, organizationId } from "@/components/json-ld";
+import { site } from "@/lib/site";
 import "./home-refresh.css";
 import "./home-hero-3d.css";
 import "./hiring-studio.css";
 
 export const metadata: Metadata = pageMetadata("/");
 
-
-
+const softwareApplication = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Recruitment software",
+  operatingSystem: "Web browser",
+  publisher: { "@id": organizationId },
+  featureList: ["Job posting and management", "Branded career pages", "Applicant tracking pipeline", "AI resume parsing", "AI candidate scoring and shortlisting", "Candidate notes", "Role-based access", "Hiring analytics", "Google Meet and Zoom interview scheduling", "Hiring email automation"],
+};
 
 export default function Home() {
   return <HomeMotion><main id="main" className="wellgenz-home">
     <ProductProgress />
+    <JsonLd data={softwareApplication} />
     <section id="top" className="hero section-anchor home-spatial-hero">
       <div className="container hero-grid">
         <div className="hero-copy spatial-hero-copy">
-          <p className="spatial-hero-eyebrow"><span aria-hidden="true"/>THE WELLGENZ HIRING PLATFORM</p>
           <h1>From first resume <span>to final offer.</span></h1>
-          <p className="hero-description">Publish jobs, match candidates with AI, and manage interviews and hiring emails in one place. Your team stays in control of every decision.</p>
+          <p className="hero-description">Publish jobs, match candidates with AI, and manage interviews and hiring emails in one recruitment platform. Your team stays in control of every decision.</p>
           <div className="hero-actions"><AppLink>Access Dashboard</AppLink><a className="spatial-hero-secondary" href="#how-it-works"><span>See how it works</span><ArrowDown size={16} aria-hidden="true"/></a></div>
           <p className="spatial-hero-audience">For HR teams, recruiters, and growing companies.</p>
         </div>
@@ -42,7 +54,7 @@ export default function Home() {
 
     <section id="features" className="section section-anchor home-features">
       <div className="container">
-        <Reveal className="home-centered-heading"><SectionHeading eyebrow="YOUR EVERYDAY HIRING TOOLKIT" title={<>Less busywork. <span>More connection.</span></>}>Review, meet, follow up, and publish. Four workflows, one place.</SectionHeading></Reveal>
+        <Reveal className="home-centered-heading"><SectionHeading title={<>Less busywork. <span>More connection.</span></>}>Review candidates, schedule interviews, send hiring emails, and publish jobs. Four everyday recruitment workflows, one place.</SectionHeading></Reveal>
         <Reveal><HiringStudio /></Reveal>
 
       </div>
@@ -51,7 +63,7 @@ export default function Home() {
     <section id="how-it-works" className="section workflow-section section-anchor editorial-workflow home-journey">
       <div className="container">
         <div className="journey-intro">
-          <Reveal><SectionHeading eyebrow="From hello to hired" title={<>One role. <span>A clear way forward.</span></>}>From a published role to the next conversation, every step stays connected.</SectionHeading></Reveal>
+          <Reveal><SectionHeading title={<>One role. <span>A clear way forward.</span></>}>Follow one job opening through the hiring process, from a published role to the next interview, with every step connected.</SectionHeading></Reveal>
           <Link href="/how-it-works" className="journey-explore">Explore the process<span><ArrowUpRight size={20} aria-hidden="true"/></span></Link>
         </div>
         <HomeJourney />
@@ -61,7 +73,7 @@ export default function Home() {
     <section id="ai-matching" className="section matching-section section-anchor home-matching">
       <div className="container">
         <div className="home-story-grid">
-          <Reveal><SectionHeading light eyebrow="Intelligence with intention" title={<>AI matching.<br /><span>Built around the role.</span></>}>Compare candidates using the skills, experience, and education requirements for their job. Adjust the example threshold below to see how a shortlist changes.</SectionHeading><div className="home-matching-principles"><span><SlidersHorizontal size={17} aria-hidden="true"/>Your criteria. Your weights.</span><span><Sparkles size={17} aria-hidden="true"/>Your shortlist threshold.</span><span><UsersRound size={17} aria-hidden="true"/>Your team makes the call.</span></div></Reveal>
+          <Reveal><SectionHeading light title={<>AI matching.<br /><span>Built around the role.</span></>}>Compare candidates using the skills, experience, and education requirements for their job. Adjust the example threshold below to see how a shortlist changes.</SectionHeading><div className="home-matching-principles"><span><SlidersHorizontal size={17} aria-hidden="true"/>Your criteria. Your weights.</span><span><Sparkles size={17} aria-hidden="true"/>Your shortlist threshold.</span><span><UsersRound size={17} aria-hidden="true"/>Your team makes the call.</span></div></Reveal>
           <Reveal className="matching-paper-scene">
             <div className="matching-paper-frame"><Image src="/images/matching-portrait.webp" alt="A calm recruiter with folded arms, drawn in a simple ink illustration" width={1024} height={1280} sizes="(max-width: 759px) 90vw, 45vw"/></div>
             <div className="matching-paper-notes">
@@ -79,7 +91,7 @@ export default function Home() {
       <div className="container">
         <div className="home-story-grid home-pipeline-story">
           <Reveal className="home-art"><Image src="/images/hiring-pipeline.webp" alt="Hiring teammates arranging candidate cards across a recruitment board" width={1536} height={1024} sizes="(max-width: 759px) 90vw, 45vw"/></Reveal>
-          <Reveal><SectionHeading eyebrow="Every person. Every stage." title={<>Applicant tracking.<br /><span>Every stage in view.</span></>}>Use a Kanban recruitment pipeline to see who has applied, who is shortlisted, and which candidates are interviewing or awaiting an offer.</SectionHeading><ul className="home-checks"><li><Check size={16} aria-hidden="true"/>Candidate profiles and notes in context</li><li><Check size={16} aria-hidden="true"/>Clear stages from applied to hired</li><li><Check size={16} aria-hidden="true"/>Progress connected to candidate communication</li></ul><Link className="home-section-link" href="/features/applicant-tracking">Explore applicant tracking<ArrowUpRight size={17} aria-hidden="true"/></Link></Reveal>
+          <Reveal><SectionHeading title={<>Applicant tracking.<br /><span>Every stage in view.</span></>}>Use a Kanban recruitment pipeline to see who has applied, who is shortlisted, and which candidates are interviewing or awaiting an offer.</SectionHeading><ul className="home-checks"><li><Check size={16} aria-hidden="true"/>Candidate profiles and notes in context</li><li><Check size={16} aria-hidden="true"/>Clear stages from applied to hired</li><li><Check size={16} aria-hidden="true"/>Progress connected to candidate communication</li></ul><Link className="home-section-link" href="/features/applicant-tracking">Explore applicant tracking<ArrowUpRight size={17} aria-hidden="true"/></Link></Reveal>
         </div>
         <Reveal className="home-pipeline-board"><PipelineVisual /></Reveal>
       </div>
@@ -89,18 +101,18 @@ export default function Home() {
 
     <section id="why-wellgenz" className="section benefits-section section-anchor home-audiences">
       <div className="container">
-        <Reveal className="home-centered-heading"><SectionHeading eyebrow="Built around your people" title={<>For HR teams<br /><span>and recruiters.</span></>}>Choose a team perspective to see how the workspace supports hiring coordination, candidate review, or company growth.</SectionHeading></Reveal>
+        <Reveal className="home-centered-heading"><SectionHeading title={<>For HR teams<br /><span>and recruiters.</span></>}>Choose a team perspective to see how the workspace supports hiring coordination, candidate review, or company growth.</SectionHeading></Reveal>
         <Reveal><HomeAudiences /></Reveal>
         <Link href="/why-wellgenz" className="home-section-link">Why teams choose a connected approach<ArrowUpRight size={17} aria-hidden="true"/></Link>
       </div>
     </section>
 
     <section id="faqs" className="section faq-section section-anchor home-faq-section">
-      <div className="container"><Reveal className="home-centered-heading"><SectionHeading eyebrow="A little more clarity" title={<>Hiring questions.<br /><span>Quick answers.</span></>}>A short introduction to the platform, application channels, and the tools your team can use.</SectionHeading></Reveal><Reveal><HomeFaq /></Reveal></div>
+      <div className="container"><Reveal className="home-centered-heading"><SectionHeading title={<>Hiring questions.<br /><span>Quick answers.</span></>}>Quick answers about the Wellgenz recruitment platform, application channels, and the hiring tools your team can use.</SectionHeading></Reveal><Reveal><HomeFaq /></Reveal></div>
     </section>
 
     <section className="section home-final-section">
-      <div className="container"><Reveal className="home-final-card"><div className="home-final-copy"><p className="eyebrow"><span aria-hidden="true"/>People today. Possibilities tomorrow.</p><h2>Bring your next role<br/><em>into Wellgenz.</em></h2><p>Open the recruitment application to manage vacancies, review applicants, and coordinate your team’s next hiring actions.</p><AppLink light>Access Dashboard</AppLink><Link href="/contact-us" className="home-final-contact">Have a question? Let’s talk<ArrowUpRight size={15} aria-hidden="true"/></Link></div><div className="home-final-art home-final-ink"><Image src="/images/possibilities-ink.webp" alt="" width={1536} height={1024} sizes="(max-width: 759px) 85vw, 45vw"/><span>Good process.<br/>Great possibilities.</span></div></Reveal></div>
+      <div className="container"><Reveal className="home-final-card"><div className="home-final-copy"><h2>Bring your next role<br/><em>into Wellgenz.</em></h2><p>Open the recruitment application to manage vacancies, review applicants, and coordinate your team’s next hiring actions.</p><AppLink light>Access Dashboard</AppLink><Link href="/contact-us" className="home-final-contact">Have a question? Let’s talk<ArrowUpRight size={15} aria-hidden="true"/></Link></div><div className="home-final-art home-final-ink"><Image src="/images/possibilities-ink.webp" alt="" width={1536} height={1024} sizes="(max-width: 759px) 85vw, 45vw"/><span>Good process.<br/>Great possibilities.</span></div></Reveal></div>
     </section>
   </main></HomeMotion>;
 }

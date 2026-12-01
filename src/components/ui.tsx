@@ -44,22 +44,16 @@ export function AppLink({
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   children,
   light = false,
 }: {
-  eyebrow: string;
   title: ReactNode;
   children?: ReactNode;
   light?: boolean;
 }) {
   return (
     <div className={`section-heading ${light ? "heading-light" : ""}`}>
-      <p className="eyebrow">
-        <span aria-hidden="true" />
-        {eyebrow}
-      </p>
       <h2>{title}</h2>
       {children && <p className="section-description">{children}</p>}
     </div>

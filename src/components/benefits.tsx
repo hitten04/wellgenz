@@ -7,7 +7,6 @@ import { motion, AnimatePresence } from "motion/react";
 const audiences = [
   {
     name: "HR teams",
-    kicker: "MORE CONTEXT. LESS CHASING.",
     title: "Make room for the human side of HR.",
     description:
       "Bring applications, candidate context, and upcoming interviews into a connected hiring process. Spend your attention on conversations and thoughtful decisions.",
@@ -19,7 +18,6 @@ const audiences = [
   },
   {
     name: "Recruiters",
-    kicker: "A SHORTLIST WITH SUBSTANCE.",
     title: "See the fit behind the profile.",
     description:
       "Explore parsed resumes, relevant skills, and matching breakdowns. Use role-specific rules to surface candidates for closer review, then keep the next step moving.",
@@ -31,7 +29,6 @@ const audiences = [
   },
   {
     name: "Growing companies",
-    kicker: "YOUR NEXT CHAPTER STARTS HERE.",
     title: "Give your hiring a place to grow.",
     description:
       "Present your company through a branded career portal and manage openings through one recruitment workspace. Keep a clear view of the people moving through your pipeline.",
@@ -99,7 +96,6 @@ export function Benefits() {
           exit={{ opacity: 0, y: -10, scale: 0.99 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="micro-label">{current.kicker}</span>
           <h3>{current.title}</h3>
           <p>{current.description}</p>
           <ul>

@@ -3,7 +3,7 @@ import { useId, useRef, useState } from "react";
 import { useReducedMotion } from "./use-reduced-motion";
 
 import { motion } from "motion/react";
-import { ArrowRight, BriefcaseBusiness, CalendarDays, Check, FileText, KanbanSquare, Sparkles } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, CalendarDays, Check, FileText, Sparkles } from "lucide-react";
 
 export function HeroVisual() {
   return (
@@ -170,7 +170,7 @@ export function PipelineVisual() {
     { title: "Offer", subtitle: "1 offer", candidates: shortlisted.filter(candidate => candidate.id === "avery"), label: "Offer sent", icon: Check, next: "Follow through on Avery’s offer", context: "Offer email & application stage" },
   ];
   return <figure className="hiring-journey" aria-labelledby={`${id}-heading`}>
-    <div className="hiring-journey-layout"><div className="hiring-journey-intro"><p className="hiring-journey-eyebrow"><KanbanSquare size={16} strokeWidth={1.4} aria-hidden="true"/>The hiring journey</p><h3 id={`${id}-heading`}>One journey.<br/><span>Every next step.</span></h3><div className="hiring-journey-tabs" role="tablist" aria-label="Preview a hiring stage">{stages.map((stage,index) => <button key={stage.title} type="button" role="tab" id={`${id}-tab-${index}`} aria-controls={`${id}-panel-${index}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} ref={node => { tabs.current[index] = node; }} onClick={() => setActive(index)} onKeyDown={event => {
+    <div className="hiring-journey-layout"><div className="hiring-journey-intro"><h3 id={`${id}-heading`}>One journey.<br/><span>Every next step.</span></h3><div className="hiring-journey-tabs" role="tablist" aria-label="Preview a hiring stage">{stages.map((stage,index) => <button key={stage.title} type="button" role="tab" id={`${id}-tab-${index}`} aria-controls={`${id}-panel-${index}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} ref={node => { tabs.current[index] = node; }} onClick={() => setActive(index)} onKeyDown={event => {
       let next = index;
       if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % stages.length;
       else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + stages.length - 1) % stages.length;

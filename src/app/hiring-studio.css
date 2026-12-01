@@ -32,7 +32,6 @@
 .wellgenz-home .home-features .home-centered-heading{margin-bottom:22px}
 .wellgenz-home .home-features .section-heading h2{font-size:clamp(30px,7.5vw,40px);letter-spacing:-1.1px;max-width:450px}
 .wellgenz-home .home-features .section-description{font-size:15px;line-height:1.65;margin-top:12px;max-width:400px}
-.home-features .eyebrow{font-size:10px;letter-spacing:1px}
 .hiring-studio .studio-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:12px;padding:4px;border-radius:13px}
 .hiring-studio .studio-tabs button{justify-content:flex-start;min-height:44px;font-size:12px;gap:8px;padding:9px 10px}
 .hiring-studio .studio-tabs button svg{width:16px;height:16px}

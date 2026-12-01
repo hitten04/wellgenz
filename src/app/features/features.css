@@ -449,11 +449,6 @@
     margin-bottom: 30px
 }
 
-.product-end>.eyebrow {
-    justify-content: center;
-    color: #e1c9ef
-}
-
 .product-end h2 {
     max-width: 700px;
     margin: 22px auto
@@ -482,10 +477,6 @@
     text-align: left;
     max-width: 850px;
     padding: 18px 0 50px
-}
-
-.product-directory-intro>.eyebrow {
-    justify-content: flex-start
 }
 
 .product-directory-intro h1 {
@@ -837,7 +828,6 @@
     background: radial-gradient(ellipse at 85% 20%, #e5d3ff70, transparent 52%), radial-gradient(ellipse at 5% 80%, #ffe3cf60, transparent 55%), #faf8f5;
 }
 
-.product-pages .eyebrow,
 .product-pages .product-detail-number {
     color: var(--feature-accent);
 }

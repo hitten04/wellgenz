@@ -28,7 +28,8 @@ export const pageSEO: Record<string, PageSEO> = {
 export function pageMetadata(path: string): Metadata {
   const page = pageSEO[path];
   if (!page) throw new Error(`Missing page metadata for ${path}`);
-  const url = `${site.url}${path === "/" ? "/" : `${path}/`}`;
+  // Match the URLs the site links to and lists in the sitemap (no trailing slash).
+  const url = path === "/" ? site.url : `${site.url}${path}`;
   const title = `${page.title} | ${site.name}`;
   return {
     title: { absolute: title },
