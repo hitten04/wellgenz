@@ -12,3 +12,6 @@ test-results/
 
 docs/previews/
 .wrangler/
+
+# Security audit register: never commit in this public repository
+.security-audit/

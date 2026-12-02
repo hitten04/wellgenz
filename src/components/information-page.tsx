@@ -5,7 +5,6 @@ import { AppLink } from "./ui";
 import { ProductProgress, ProductSection } from "./product-motion";
 export function InformationPage({
   title,
-  eyebrow,
   intro,
   name,
   theme,
@@ -13,7 +12,6 @@ export function InformationPage({
   heroArt,
 }: {
   title: ReactNode;
-  eyebrow: string;
   intro: string;
   name: string;
   theme?: string;
@@ -26,7 +24,6 @@ export function InformationPage({
       <div className="container">
         <ProductSection className="info-intro page-hero-layout">
           <div className="page-hero-copy">
-            <p className="eyebrow"><span />{eyebrow}</p>
             <h1>{title}</h1>
             <p className="product-lede">{intro}</p>
             <AppLink>Access Dashboard</AppLink>

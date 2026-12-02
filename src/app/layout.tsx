@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { Header } from "@/components/header";
 import { ScrollReveals } from "@/components/scroll-reveals";
 import { Footer } from "@/components/footer";
+import { JsonLd, siteGraph } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body suppressHydrationWarning>
+        <JsonLd data={siteGraph} />
         <a className="skip-link" href="#main">Skip to content</a>
         <Header />
         {children}

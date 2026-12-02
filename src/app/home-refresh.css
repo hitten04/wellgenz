@@ -2,7 +2,6 @@
 .home-editorial-hero{isolation:isolate}
 .home-editorial-hero .hero-grid{grid-template-columns:.94fr 1.16fr;gap:22px;padding-top:54px;padding-bottom:62px}
 .home-editorial-hero h1{font-size:clamp(48px,5.5vw,72px);letter-spacing:-3.8px;line-height:1.08}
-.home-editorial-hero .hero-copy .eyebrow{font-size:11px;letter-spacing:1.6px;margin-bottom:25px}
 .home-editorial-hero .hero-description{font-size:18px;line-height:1.75;max-width:460px;margin-top:26px}
 .home-editorial-hero .hero-actions{gap:22px;margin-top:28px}
 .home-editorial-hero .hero-capabilities{margin-top:23px}
@@ -51,7 +50,6 @@
 .home-editorial-hero .hero-grid{grid-template-columns:1fr;gap:10px;padding-top:30px;padding-bottom:25px}
 .home-editorial-hero h1{font-size:clamp(43px,8.7vw,66px);letter-spacing:-2.5px;max-width:600px}
 .home-editorial-hero .hero-description{max-width:560px}
-.home-editorial-hero .hero-copy .eyebrow{font-size:10px;letter-spacing:1.2px;margin-bottom:23px}
 .home-editorial-hero .hero-actions{margin-top:25px;gap:14px 20px}
 .home-editorial-hero .hero-capabilities{margin-top:20px}
 .home-hero-art{aspect-ratio:1.4;max-width:580px;justify-self:center;margin-top:22px}
@@ -95,7 +93,6 @@
 .wellgenz-home .section-description{font-size:17px;line-height:1.8;max-width:520px;margin-top:23px}
 .wellgenz-home .home-centered-heading{margin-bottom:42px;text-align:center}
 .home-centered-heading .section-heading{max-width:760px;margin-inline:auto}
-.home-centered-heading .eyebrow{justify-content:center}
 .home-centered-heading .section-description{margin-inline:auto;max-width:590px}
 .wellgenz-home .home-features{padding-top:65px}
 .home-essentials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
@@ -139,8 +136,6 @@
 .home-pipeline-board .hiring-journey{margin:0;background:#251e2e;border:1px solid #493752;border-radius:22px;padding:30px;color:#f5edf9}
 .hiring-journey-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:54px;align-items:center}
 .hiring-journey-layout>*{min-width:0}
-.hiring-journey-eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;line-height:1.8;text-transform:uppercase;letter-spacing:1.3px;color:#c0a7d1;margin:0 0 17px}
-.hiring-journey-eyebrow svg{flex-shrink:0}
 .hiring-journey .hiring-journey-intro>h3{font-size:28px;line-height:1.2;letter-spacing:-.9px;font-weight:500;margin:0 0 20px;color:#f4edf7}
 .hiring-journey-intro>h3>span{color:#c4a6db}
 .hiring-journey-tabs{display:grid;gap:5px}
@@ -233,8 +228,6 @@
 .wellgenz-home .home-final-section{padding-block:64px 80px}
 .home-final-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--dark);border:1px solid #392941;border-radius:22px;overflow:hidden;color:var(--paper);isolation:isolate}
 .home-final-copy{padding:55px 35px 55px 52px;align-self:center}
-.home-final-copy .eyebrow{font-size:10px;letter-spacing:1px;color:#c7b5d5;line-height:1.7}
-.home-final-copy .eyebrow>span{background:#bb97d9}
 .home-final-copy h2{font-size:clamp(38px,4.3vw,55px);letter-spacing:-2px;font-weight:500;line-height:1.1;margin-top:24px}
 .home-final-copy h2 em{font-style:normal;color:#ceb0e5}
 .home-final-copy>p:not(.eyebrow){color:#c5b8d0;font-size:16px;line-height:1.8;max-width:450px;margin:23px 0 26px}
@@ -261,7 +254,6 @@
 .home-audience-layout .benefits-tabs button{font-size:11px;flex-basis:80px}
 .home-final-copy{padding:40px 28px 40px 35px}
 .home-final-copy h2{font-size:45px}
-.home-final-copy .eyebrow{font-size:9px}
 .home-final-art>span{font-size:26px}
 .home-meeting-path>div{padding-inline:20px}
 }
@@ -270,7 +262,6 @@
 .wellgenz-home .home-features{padding-top:35px}
 .wellgenz-home .home-centered-heading{margin-bottom:29px;text-align:left}
 .home-centered-heading .section-heading{margin:0;max-width:570px}
-.home-centered-heading .eyebrow{justify-content:flex-start}
 .home-centered-heading .section-description{margin-left:0;max-width:540px}
 .wellgenz-home .section-heading h2{font-size:clamp(34px,7vw,43px);letter-spacing:-1.5px}
 .wellgenz-home .section-description{font-size:16px;margin-top:20px;line-height:1.8}
@@ -328,7 +319,6 @@
 .home-final-card{grid-template-columns:1fr;border-radius:17px}
 .home-final-copy{padding:35px 28px 20px}
 .home-final-copy h2{font-size:43px;letter-spacing:-1.7px}
-.home-final-copy .eyebrow{font-size:9px;letter-spacing:.7px}
 .home-final-copy>p:not(.eyebrow){font-size:16px;line-height:1.8;max-width:540px}
 .home-final-art{margin:10px 18px 18px;border-radius:12px}
 .home-final-art>img{max-height:290px;object-position:center 60%;aspect-ratio:1.8}
@@ -341,7 +331,6 @@
 .home-audience-layout .benefit-panel h3{font-size:27px}
 .home-final-copy{padding:30px 23px 18px}
 .home-final-copy h2{font-size:39px}
-.home-final-copy .eyebrow{font-size:8px}
 .home-faq-tabs button{font-size:11px;padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){.home-essential,.home-faq-tabs button{transition:none}}
@@ -449,7 +438,6 @@
 .journey-intro{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:22px}
 .wellgenz-home .journey-intro .section-heading h2{font-size:clamp(30px,7.5vw,40px);letter-spacing:-1.1px;max-width:440px}
 .wellgenz-home .journey-intro .section-description{margin-top:12px;font-size:15px;line-height:1.65;max-width:420px}
-.journey-intro .eyebrow{font-size:10px;letter-spacing:1px}
 .journey-explore{margin:0;min-height:44px}
 .journey-explore>span{width:32px;height:32px}
 }
@@ -665,7 +653,6 @@
 .communications-intro{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:16px;align-items:center}
 .communications-intro .section-heading{grid-column:1/-1}
 .wellgenz-home .communications-intro .section-heading h2{font-size:clamp(30px,7.5vw,40px);letter-spacing:-1.1px}
-.communications-intro .eyebrow{font-size:10px;letter-spacing:1px}
 .wellgenz-home .communications-intro .section-description{font-size:15px;line-height:1.65;margin-top:12px;max-width:440px}
 .communications-art{grid-column:2;grid-row:2;width:128px;margin:0;border-radius:12px}
 .communications-inbox{grid-column:1;grid-row:2;gap:8px;font-size:11px}
