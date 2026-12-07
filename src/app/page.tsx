@@ -14,12 +14,14 @@ import { HomeAudiences } from "@/components/home-audiences";
 import { Reveal } from "@/components/reveal";
 import { HomeMotion } from "@/components/home-motion";
 import { HomeFaq } from "@/components/home-faq";
+import { HomeSurfaces } from "@/components/home-surfaces";
 import { ProductProgress } from "@/components/product-motion";
 import { JsonLd, organizationId } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./home-refresh.css";
 import "./home-hero-3d.css";
 import "./hiring-studio.css";
+import "./home-surfaces.css";
 
 export const metadata: Metadata = pageMetadata("/");
 
@@ -40,6 +42,7 @@ export default function Home() {
   return <HomeMotion><main id="main" className="wellgenz-home">
     <ProductProgress />
     <JsonLd data={softwareApplication} />
+    <HomeSurfaces />
     <section id="top" className="hero section-anchor home-spatial-hero">
       <div className="container hero-grid">
         <div className="hero-copy spatial-hero-copy">
