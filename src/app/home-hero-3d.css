@@ -3,7 +3,12 @@
 .wellgenz-home .home-spatial-hero .hero-grid{width:calc(100% - 48px);max-width:1320px;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:32px;padding-bottom:12px;align-items:center;text-align:center}
 .home-spatial-hero .spatial-hero-copy{position:relative;z-index:1;min-width:0;width:100%;max-width:1040px;justify-self:center;padding:0}
 .home-spatial-hero .hero-copy h1{font-size:clamp(44px,4vw,62px);line-height:1.1;letter-spacing:-2.3px;font-weight:500;margin:0;color:#302339;text-wrap:balance}
-.home-spatial-hero .hero-copy h1>span{display:inline-block;background:none;color:#6f42c2}
+.home-spatial-hero .hero-copy h1>span{position:relative;display:inline-block;background:none;color:var(--violet)}
+/* A pencil stroke under the second phrase, drawn once on load. */
+.home-spatial-hero .hero-stroke{position:absolute;left:-2%;bottom:-.16em;width:103%;height:.3em;overflow:visible;pointer-events:none;color:#b896dc}
+.home-spatial-hero .hero-stroke path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){.home-spatial-hero .hero-stroke path{animation:hero-stroke 1.1s .45s cubic-bezier(.65,0,.35,1) both}}
+@keyframes hero-stroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .home-spatial-hero .hero-description{font-size:16px;line-height:1.75;max-width:640px;margin:18px auto 0;color:#716378;text-wrap:pretty}
 .home-spatial-hero .hero-actions{display:flex;justify-content:center;align-items:center;gap:25px;flex-wrap:wrap;margin-top:20px}
 .home-spatial-hero .hero-actions .button{min-height:50px;padding-inline:23px;font-size:14px;border-radius:9px}

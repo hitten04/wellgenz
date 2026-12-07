@@ -43,7 +43,7 @@ export default function Home() {
     <section id="top" className="hero section-anchor home-spatial-hero">
       <div className="container hero-grid">
         <div className="hero-copy spatial-hero-copy">
-          <h1>From first resume <span>to final offer.</span></h1>
+          <h1>From first resume <span>to final offer.<svg className="hero-stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength={1} d="M3 9.5C48 5.2 96 3.6 150 4.6c46 .8 92 2.9 147 1.6"/></svg></span></h1>
           <p className="hero-description">Publish jobs, match candidates with AI, and manage interviews and hiring emails in one recruitment platform. Your team stays in control of every decision.</p>
           <div className="hero-actions"><AppLink>Access Dashboard</AppLink><a className="spatial-hero-secondary" href="#how-it-works"><span>See how it works</span><ArrowDown size={16} aria-hidden="true"/></a></div>
           <p className="spatial-hero-audience">For HR teams, recruiters, and growing companies.</p>
