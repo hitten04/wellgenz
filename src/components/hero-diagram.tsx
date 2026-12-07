@@ -54,7 +54,7 @@ export function HeroDiagram() {
                 <linearGradient id="journey-gradient">
                   <stop stopColor="#ca9ceb" />
                   <stop offset=".5" stopColor="#8d72dc" />
-                  <stop offset="1" stopColor="#eea386" />
+                  <stop offset="1" stopColor="#b39aee" />
                 </linearGradient>
               </defs>
               <path

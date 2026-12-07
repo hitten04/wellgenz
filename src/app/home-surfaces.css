@@ -1,32 +1,32 @@
 /* Homepage section surfaces: paper, pencil and ink instead of pastel washes.
    Textures live on ::before (behind the content, z-index:-1 inside an isolated
    section); hand-drawn rules live on ::after. Homepage-only. */
-.wellgenz-home{--surface-paper:#f8f5ef;--surface-toned:#f1ebe1;--surface-ink:#1e1930;--pencil:74,58,90;--grain:url("/images/textures/grain.svg");--grain-light:url("/images/textures/grain-light.svg")}
+.wellgenz-home{--surface-paper:#f9f8fc;--surface-toned:#f2eff8;--surface-ink:#1e1930;--pencil:74,58,90;--grain:url("/images/textures/grain.svg");--grain-light:url("/images/textures/grain-light.svg")}
 
 .wellgenz-home .home-spatial-hero,.wellgenz-home .home-features,.wellgenz-home .home-journey,.wellgenz-home .home-matching,.wellgenz-home .home-pipeline,.wellgenz-home .home-communications,.wellgenz-home .home-interviews,.wellgenz-home .home-careers,.wellgenz-home .home-audiences,.wellgenz-home .home-faq-section,.wellgenz-home .home-final-section{position:relative;isolation:isolate}
 .wellgenz-home .home-spatial-hero::before,.wellgenz-home .home-features::before,.wellgenz-home .home-journey::before,.wellgenz-home .home-matching::before,.wellgenz-home .home-communications::before,.wellgenz-home .home-careers::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 
-/* Paper: every light section shares one warm sheet with a fine grain. */
+/* Paper: every light section shares one cool, violet-tinted sheet with a fine grain. */
 .wellgenz-home .home-features,.wellgenz-home .home-pipeline,.wellgenz-home .home-interviews,.wellgenz-home .home-audiences,.wellgenz-home .home-faq-section,.wellgenz-home .home-final-section{background:var(--grain),var(--surface-paper)}
 .wellgenz-home .home-spatial-hero::before{background:var(--grain);opacity:.9}
-/* Hero: warm paper with only a soft floor of violet where the people sit. */
-.wellgenz-home .home-spatial-hero{background:radial-gradient(ellipse 52% 40% at 50% 88%,rgba(190,160,220,.34) 0,rgba(190,160,220,0) 72%),linear-gradient(180deg,#fbf8f2 0,#f6f1e9 100%);border-bottom-color:#e6ddd1}
+/* Hero: pale paper with only a soft floor of violet where the people sit. */
+.wellgenz-home .home-spatial-hero{background:radial-gradient(ellipse 52% 40% at 50% 88%,rgba(190,160,220,.34) 0,rgba(190,160,220,0) 72%),linear-gradient(180deg,#fcfbff 0,#f5f2fb 100%);border-bottom-color:#e5e0ef}
 
-/* Features: a drafting dot grid that fades out toward the edges. */
+/* Features: a dark violet stage behind the heading and the top of the card. */
 .wellgenz-home .home-features{overflow:clip}
-.wellgenz-home .home-features::before{bottom:auto;height:var(--stage-h,60%);background:var(--grain-light),radial-gradient(55% 85% at 14% 0%,rgba(132,92,206,.55) 0,rgba(132,92,206,0) 62%),radial-gradient(45% 75% at 90% 16%,rgba(232,150,126,.22) 0,rgba(232,150,126,0) 60%),linear-gradient(180deg,#1b152d 0,#2a2144 100%);background-size:200px 200px,140% 140%,140% 140%,auto;border-radius:0 0 50% 50%/0 0 56px 56px}
+.wellgenz-home .home-features::before{bottom:auto;height:var(--stage-h,60%);background:var(--grain-light),radial-gradient(55% 85% at 14% 0%,rgba(132,92,206,.55) 0,rgba(132,92,206,0) 62%),radial-gradient(45% 75% at 90% 16%,rgba(96,36,240,.26) 0,rgba(96,36,240,0) 60%),linear-gradient(180deg,#1b152d 0,#2a2144 100%);background-size:200px 200px,140% 140%,140% 140%,auto;border-radius:0 0 50% 50%/0 0 56px 56px}
 .wellgenz-home .home-features .heading-light h2{color:#f7f2fb}
 .wellgenz-home .home-features .heading-light .section-description{color:#cbbfd8}
 .wellgenz-home .home-features .studio-tabs{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
 .wellgenz-home .home-features .studio-tabs button{color:#e6dcef}
 .wellgenz-home .home-features .studio-tabs button:hover{background:rgba(255,255,255,.1);color:#fff}
-.wellgenz-home .home-features .studio-tabs button[aria-selected=true]{background:#fffdfb;color:#5b2fa0}
+.wellgenz-home .home-features .studio-tabs button[aria-selected=true]{background:#fff;color:#5b2fa0}
 .wellgenz-home .home-features .studio-tabs button:focus-visible{outline:2px solid #e2d2f5;outline-offset:2px}
 .wellgenz-home .home-features .studio-panel-shell{box-shadow:0 34px 70px -34px rgba(20,12,40,.6)}
 
-/* One role, one process: a ruled notebook page with its margin line. */
-.wellgenz-home .home-journey{background:var(--grain),linear-gradient(180deg,#f6eee2 0,#f2e8d9 100%);border-block:0;view-timeline-name:--journey}
-.wellgenz-home .home-journey::before{background:radial-gradient(38% 60% at 88% 6%,rgba(255,238,210,.95) 0,rgba(255,238,210,0) 70%),radial-gradient(30% 45% at 6% 96%,rgba(214,190,236,.35) 0,rgba(214,190,236,0) 70%)}
+/* One role, one process: a pale violet sheet with a hand-drawn route. */
+.wellgenz-home .home-journey{background:var(--grain),linear-gradient(180deg,#f5f2fb 0,#efebf7 100%);border-block:0;view-timeline-name:--journey}
+.wellgenz-home .home-journey::before{background:radial-gradient(38% 60% at 88% 6%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 70%),radial-gradient(30% 45% at 6% 96%,rgba(214,190,236,.35) 0,rgba(214,190,236,0) 70%)}
 /* A hand-drawn route runs through the section behind the steps. */
 .wellgenz-home .journey-route-line{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;overflow:visible}
 .wellgenz-home .journey-route-line .route-ink{fill:none;stroke:#7a58b4;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1 9;opacity:.7}
@@ -38,17 +38,17 @@
 .wellgenz-home .home-matching::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--glow-x,78%) var(--glow-y,22%),rgba(168,132,228,.16),rgba(168,132,228,0) 70%);transition:opacity .6s}
 
 /* Hiring emails: toned stationery paper with a sparse dot grid. */
-.wellgenz-home .home-communications{background:var(--grain),var(--surface-toned);border-block:1px solid #e4dacd}
+.wellgenz-home .home-communications{background:var(--grain),var(--surface-toned);border-block:1px solid #e3deed}
 .wellgenz-home .home-communications::before{background-image:radial-gradient(circle,rgba(var(--pencil),.17) 1px,transparent 1.4px);background-size:32px 32px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 70%);mask-image:linear-gradient(90deg,#000,transparent 70%)}
 
 /* Career pages: graph paper, the surface a page layout is sketched on. */
-.wellgenz-home .home-careers{background:var(--grain),#f9f6f0;border-block:1px solid #e9e1d6}
+.wellgenz-home .home-careers{background:var(--grain),#faf9fd;border-block:1px solid #e7e2f0}
 .wellgenz-home .home-careers::before{background-image:linear-gradient(rgba(111,66,194,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(111,66,194,.075) 1px,transparent 1px),linear-gradient(rgba(111,66,194,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(111,66,194,.035) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 20%,transparent 78%)}
 
-/* Cards on these pages are sheets of paper, not lavender panels. */
-.wellgenz-home .home-journey .journey-map{background:#fffdf8;border-color:#e5dccf;box-shadow:0 22px 44px -30px rgba(58,40,70,.32)}
-.wellgenz-home .candidate-messages{background:#fbf8f2;border-color:#dccfbe;box-shadow:6px 7px 0 #e2d6c5}
-.wellgenz-home .home-journey .journey-stop-marker{background:#fffdf8}
+/* Cards on these pages are plain white sheets. */
+.wellgenz-home .home-journey .journey-map{background:#fff;border-color:#e3ddee;box-shadow:0 22px 44px -30px rgba(58,40,70,.32)}
+.wellgenz-home .candidate-messages{background:#fcfbff;border-color:#d8d0e8;box-shadow:6px 7px 0 #e2dcf0}
+.wellgenz-home .home-journey .journey-stop-marker{background:#fff}
 
 /* Hand-drawn rules open the paper sections that follow another paper section. */
 .wellgenz-home .home-interviews,.wellgenz-home .home-audiences,.wellgenz-home .home-faq-section{border-top:0}
@@ -83,8 +83,8 @@
 
 @media(max-width:1100px){.wellgenz-home .journey-route-line{display:none}}
 @media(max-width:759px){
-  .wellgenz-home .candidate-messages{box-shadow:4px 5px 0 #e2d6c5}
-  .wellgenz-home .home-journey .journey-stop-art{background:#f4eee4}
+  .wellgenz-home .candidate-messages{box-shadow:4px 5px 0 #e2dcf0}
+  .wellgenz-home .home-journey .journey-stop-art{background:#f2eff8}
   .wellgenz-home .home-interviews::after,.wellgenz-home .home-audiences::after,.wellgenz-home .home-faq-section::after{width:calc(100% - 32px)}
 }
 @media print{.wellgenz-home [class*=home-]::before,.wellgenz-home [class*=home-]::after{display:none}}
