@@ -25,7 +25,7 @@
 .wellgenz-home .home-features .studio-panel-shell{box-shadow:0 34px 70px -34px rgba(20,12,40,.6)}
 
 /* One role, one process: a pale violet sheet with a hand-drawn route. */
-.wellgenz-home .home-journey{background:var(--grain),linear-gradient(180deg,#f5f2fb 0,#efebf7 100%);border-block:0;view-timeline-name:--journey}
+.wellgenz-home .home-journey{background:url("/images/sketchbook/ink-bloom-b.webp") no-repeat left -160px bottom -140px/min(640px,60vw) auto,var(--grain),linear-gradient(180deg,#f5f2fb 0,#efebf7 100%);border-block:0;view-timeline-name:--journey}
 .wellgenz-home .home-journey::before{background:radial-gradient(38% 60% at 88% 6%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 70%),radial-gradient(30% 45% at 6% 96%,rgba(214,190,236,.35) 0,rgba(214,190,236,0) 70%)}
 /* A hand-drawn route runs through the section behind the steps. */
 .wellgenz-home .journey-route-line{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -38,11 +38,11 @@
 .wellgenz-home .home-matching::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--glow-x,78%) var(--glow-y,22%),rgba(168,132,228,.16),rgba(168,132,228,0) 70%);transition:opacity .6s}
 
 /* Hiring emails: toned stationery paper with a sparse dot grid. */
-.wellgenz-home .home-communications{background:var(--grain),var(--surface-toned);border-block:1px solid #e3deed}
+.wellgenz-home .home-communications{background:url("/images/sketchbook/ink-strip.webp") no-repeat right -12vw top 30px/min(900px,80vw) auto,var(--grain),var(--surface-toned);border-block:1px solid #e3deed}
 .wellgenz-home .home-communications::before{background-image:radial-gradient(circle,rgba(var(--pencil),.17) 1px,transparent 1.4px);background-size:32px 32px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 70%);mask-image:linear-gradient(90deg,#000,transparent 70%)}
 
 /* Career pages: graph paper, the surface a page layout is sketched on. */
-.wellgenz-home .home-careers{background:var(--grain),#faf9fd;border-block:1px solid #e7e2f0}
+.wellgenz-home .home-careers{background:url("/images/sketchbook/ink-bloom-a.webp") no-repeat left -140px center/min(760px,62vw) auto,var(--grain),#faf9fd;border-block:1px solid #e7e2f0}
 .wellgenz-home .home-careers::before{background-image:linear-gradient(rgba(111,66,194,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(111,66,194,.075) 1px,transparent 1px),linear-gradient(rgba(111,66,194,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(111,66,194,.035) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 20%,transparent 78%)}
 
 /* Cards on these pages are plain white sheets. */

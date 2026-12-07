@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { ScrollReveals } from "@/components/scroll-reveals";
+import { SketchbookMotion } from "@/components/sketchbook-motion";
 import { Footer } from "@/components/footer";
 import { JsonLd, siteGraph } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./sketchbook.css";
 
 // Self-hosted type (SIL Open Font License, see ./fonts): Bricolage Grotesque for
 // headings, DM Sans for reading text. Both are variable, so every weight is one file.
@@ -42,6 +44,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
+        {/* Arm the sketchbook drawings before first paint, so they draw in instead of resetting after hydration. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sketch-motion')}catch(e){}" }} />
         <link rel="stylesheet" href="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb" />
         <script
           src="https://chatzy-kb-store.s3.amazonaws.com/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c"
@@ -57,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Footer />
         <ScrollReveals />
+        <SketchbookMotion />
       </body>
     </html>
   );
