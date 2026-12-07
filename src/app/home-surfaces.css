@@ -13,11 +13,24 @@
 .wellgenz-home .home-spatial-hero{background:radial-gradient(ellipse 52% 40% at 50% 88%,rgba(190,160,220,.34) 0,rgba(190,160,220,0) 72%),linear-gradient(180deg,#fbf8f2 0,#f6f1e9 100%);border-bottom-color:#e6ddd1}
 
 /* Features: a drafting dot grid that fades out toward the edges. */
-.wellgenz-home .home-features::before{background-image:radial-gradient(circle,rgba(var(--pencil),.2) 1.05px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 34%,#000 22%,transparent 76%);mask-image:radial-gradient(ellipse 72% 62% at 50% 34%,#000 22%,transparent 76%)}
+.wellgenz-home .home-features{overflow:clip}
+.wellgenz-home .home-features::before{bottom:auto;height:var(--stage-h,60%);background:var(--grain-light),radial-gradient(55% 85% at 14% 0%,rgba(132,92,206,.55) 0,rgba(132,92,206,0) 62%),radial-gradient(45% 75% at 90% 16%,rgba(232,150,126,.22) 0,rgba(232,150,126,0) 60%),linear-gradient(180deg,#1b152d 0,#2a2144 100%);background-size:200px 200px,140% 140%,140% 140%,auto;border-radius:0 0 50% 50%/0 0 56px 56px}
+.wellgenz-home .home-features .heading-light h2{color:#f7f2fb}
+.wellgenz-home .home-features .heading-light .section-description{color:#cbbfd8}
+.wellgenz-home .home-features .studio-tabs{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
+.wellgenz-home .home-features .studio-tabs button{color:#e6dcef}
+.wellgenz-home .home-features .studio-tabs button:hover{background:rgba(255,255,255,.1);color:#fff}
+.wellgenz-home .home-features .studio-tabs button[aria-selected=true]{background:#fffdfb;color:#5b2fa0}
+.wellgenz-home .home-features .studio-tabs button:focus-visible{outline:2px solid #e2d2f5;outline-offset:2px}
+.wellgenz-home .home-features .studio-panel-shell{box-shadow:0 34px 70px -34px rgba(20,12,40,.6)}
 
 /* One role, one process: a ruled notebook page with its margin line. */
-.wellgenz-home .home-journey{background:var(--grain),#f9f6ee;border-block:1px solid #e9e1d6}
-.wellgenz-home .home-journey::before{background-image:linear-gradient(90deg,transparent calc(max(24px,(100% - 1240px)/2) - 18px),rgba(196,112,134,.26) calc(max(24px,(100% - 1240px)/2) - 18px),rgba(196,112,134,.26) calc(max(24px,(100% - 1240px)/2) - 17px),transparent calc(max(24px,(100% - 1240px)/2) - 17px)),repeating-linear-gradient(180deg,transparent 0 33px,rgba(86,96,150,.085) 33px 34px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 70px,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(180deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
+.wellgenz-home .home-journey{background:var(--grain),linear-gradient(180deg,#f6eee2 0,#f2e8d9 100%);border-block:0;view-timeline-name:--journey}
+.wellgenz-home .home-journey::before{background:radial-gradient(38% 60% at 88% 6%,rgba(255,238,210,.95) 0,rgba(255,238,210,0) 70%),radial-gradient(30% 45% at 6% 96%,rgba(214,190,236,.35) 0,rgba(214,190,236,0) 70%)}
+/* A hand-drawn route runs through the section behind the steps. */
+.wellgenz-home .journey-route-line{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wellgenz-home .journey-route-line .route-ink{fill:none;stroke:#7a58b4;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1 9;opacity:.7}
+.wellgenz-home .journey-route-line .route-reveal{fill:none;stroke:#fff;stroke-width:28;stroke-linecap:round}
 
 /* AI matching: deep ink with a quiet topographic drawing and a light that follows the pointer. */
 .wellgenz-home .home-matching{background:var(--grain-light),radial-gradient(90% 70% at 85% 0%,#2c2347 0,rgba(44,35,71,0) 60%),var(--surface-ink)}
@@ -45,22 +58,33 @@
   /* The rule draws itself from left to right as the section arrives. */
   .surface-motion .home-interviews::after,.surface-motion .home-audiences::after,.surface-motion .home-faq-section::after{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.25,1) .1s}
   .surface-motion .is-inview.home-interviews::after,.surface-motion .is-inview.home-audiences::after,.surface-motion .is-inview.home-faq-section::after{clip-path:inset(0)}
+  /* The stage light shifts slowly behind the feature card. */
+  .wellgenz-home .home-features::before{animation:stage-light 26s ease-in-out infinite alternate}
+  /* The route draws itself as the section scrolls through the viewport. */
+  .wellgenz-home .journey-route-line .route-reveal{stroke-dasharray:1}
+  .surface-motion .home-journey .journey-route-line .route-reveal{stroke-dashoffset:1}
+  .surface-motion .is-inview.home-journey .journey-route-line .route-reveal{transition:stroke-dashoffset 2.6s cubic-bezier(.45,0,.2,1) .2s;stroke-dashoffset:0}
+  @supports (animation-timeline:view()){
+    .wellgenz-home .journey-route-line .route-reveal{transition:none;animation:route-draw linear both;animation-timeline:--journey;animation-range:entry 10% cover 55%}
+  }
   /* The contour drawing drifts very slowly, like a map under a lamp. */
   .wellgenz-home .home-matching::before{animation:surface-contours 90s ease-in-out infinite alternate}
   @supports (animation-timeline:view()){
     @media(min-width:760px){
-      .wellgenz-home .home-features::before,.wellgenz-home .home-journey::before,.wellgenz-home .home-communications::before,.wellgenz-home .home-careers::before{animation:surface-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+      .wellgenz-home .home-communications::before,.wellgenz-home .home-careers::before{animation:surface-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
     }
   }
 }
+@keyframes stage-light{from{background-position:0 0,0% 0%,100% 0%,0 0}to{background-position:0 0,40% 25%,60% 35%,0 0}}
+@keyframes route-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes surface-contours{from{background-position:44% 46%;scale:1.04}to{background-position:56% 54%;scale:1.1}}
 @keyframes surface-drift{from{background-position-y:22px}to{background-position-y:-22px}}
 .wellgenz-home .home-matching{overflow:clip}
 
+@media(max-width:1100px){.wellgenz-home .journey-route-line{display:none}}
 @media(max-width:759px){
   .wellgenz-home .candidate-messages{box-shadow:4px 5px 0 #e2d6c5}
   .wellgenz-home .home-journey .journey-stop-art{background:#f4eee4}
-  .wellgenz-home .home-journey::before{background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(86,96,150,.08) 31px 32px)}
   .wellgenz-home .home-interviews::after,.wellgenz-home .home-audiences::after,.wellgenz-home .home-faq-section::after{width:calc(100% - 32px)}
 }
 @media print{.wellgenz-home [class*=home-]::before,.wellgenz-home [class*=home-]::after{display:none}}

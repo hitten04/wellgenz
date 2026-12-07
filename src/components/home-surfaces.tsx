@@ -7,10 +7,26 @@ import { useReducedMotion } from "./use-reduced-motion";
 // rules draw themselves once) and lets the light in the dark matching section
 // follow a mouse pointer. Without JavaScript, or with reduced motion, the rules
 // are simply drawn and the light stays where it is.
-const SECTIONS = ".home-interviews, .home-audiences, .home-faq-section";
+const SECTIONS = ".home-journey, .home-interviews, .home-audiences, .home-faq-section";
 
 export function HomeSurfaces() {
   const reduced = useReducedMotion();
+
+  // The dark stage behind the feature tabs ends partway down the card, at any width.
+  useEffect(() => {
+    const section = document.querySelector<HTMLElement>(".home-features");
+    const card = section?.querySelector<HTMLElement>(".studio-panel-shell");
+    if (!section || !card || !("ResizeObserver" in window)) return;
+    const measure = () => {
+      const top = card.getBoundingClientRect().top - section.getBoundingClientRect().top;
+      section.style.setProperty("--stage-h", `${Math.round(top + Math.min(card.offsetHeight * .42, 220))}px`);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(section);
+    observer.observe(card);
+    measure();
+    return () => { observer.disconnect(); section.style.removeProperty("--stage-h"); };
+  }, []);
 
   useEffect(() => {
     if (reduced || !("IntersectionObserver" in window)) return;

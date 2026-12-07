@@ -57,13 +57,17 @@ export default function Home() {
 
     <section id="features" className="section section-anchor home-features">
       <div className="container">
-        <Reveal className="home-centered-heading"><SectionHeading title={<>Less busywork. <span>More connection.</span></>}>Review candidates, schedule interviews, send hiring emails, and publish jobs. Four everyday recruitment workflows, one place.</SectionHeading></Reveal>
+        <Reveal className="home-centered-heading"><SectionHeading light title={<>Less busywork. <span>More connection.</span></>}>Review candidates, schedule interviews, send hiring emails, and publish jobs. Four everyday recruitment workflows, one place.</SectionHeading></Reveal>
         <Reveal><HiringStudio /></Reveal>
 
       </div>
     </section>
 
     <section id="how-it-works" className="section workflow-section section-anchor editorial-workflow home-journey">
+      <svg className="journey-route-line" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <mask id="journey-route-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1640" height="960"><path className="route-reveal" pathLength={1} vectorEffect="non-scaling-stroke" d="M-30 318 C40 312 96 262 84 214 C74 174 30 170 22 204 C14 240 70 262 118 300 C190 356 236 470 300 560 C420 730 1040 760 1240 690 C1330 658 1376 610 1392 548 C1404 500 1376 470 1350 486 C1322 504 1342 560 1384 610 C1420 652 1446 700 1470 770"/></mask>
+        <path className="route-ink" mask="url(#journey-route-mask)" vectorEffect="non-scaling-stroke" d="M-30 318 C40 312 96 262 84 214 C74 174 30 170 22 204 C14 240 70 262 118 300 C190 356 236 470 300 560 C420 730 1040 760 1240 690 C1330 658 1376 610 1392 548 C1404 500 1376 470 1350 486 C1322 504 1342 560 1384 610 C1420 652 1446 700 1470 770"/>
+      </svg>
       <div className="container">
         <div className="journey-intro">
           <Reveal><SectionHeading title={<>One role. <span>A clear way forward.</span></>}>Follow one job opening through the hiring process, from a published role to the next interview, with every step connected.</SectionHeading></Reveal>
