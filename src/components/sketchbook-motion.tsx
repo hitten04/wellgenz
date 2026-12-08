@@ -64,13 +64,13 @@ export function SketchbookMotion() {
     };
   }, [reduced, pathname]);
 
-  // An ink trail follows a mouse pointer across the page heroes and fades out.
+  // An ink trail follows a mouse pointer across the page heroes (and the homepage film section) and fades out.
   useEffect(() => {
     if (reduced || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const canvas = document.querySelector<HTMLCanvasElement>(".sketch-ink-trail");
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
-    const points: { x: number; y: number; t: number }[] = [];
+    const points: { x: number; y: number; t: number; light: boolean }[] = [];
     const LIFE = 700;
     let frame = 0;
     const resize = () => {
@@ -86,7 +86,8 @@ export function SketchbookMotion() {
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i];
         const life = 1 - (now - b.t) / LIFE;
-        context.strokeStyle = `rgba(122, 82, 199, ${(life * .42).toFixed(3)})`;
+        // Over the dark film covers the ink turns pale so it still reads.
+        context.strokeStyle = b.light ? `rgba(226, 208, 255, ${(life * .7).toFixed(3)})` : `rgba(122, 82, 199, ${(life * .42).toFixed(3)})`;
         context.lineWidth = .6 + life * 2.6;
         context.lineCap = "round";
         context.beginPath();
@@ -97,9 +98,10 @@ export function SketchbookMotion() {
       frame = points.length ? requestAnimationFrame(draw) : 0;
     };
     const move = (event: PointerEvent) => {
-      const inHero = (event.target as Element | null)?.closest(".home-spatial-hero, main.product-pages > section:first-of-type, .not-found-page");
+      const inHero = (event.target as Element | null)?.closest(".home-spatial-hero, .home-videos, main.product-pages > section:first-of-type, .not-found-page");
       if (!inHero) return;
-      points.push({ x: event.clientX, y: event.clientY, t: performance.now() });
+      const light = !!(event.target as Element).closest(".tour-stage, .tour-thumb");
+      points.push({ x: event.clientX, y: event.clientY, t: performance.now(), light });
       if (!frame) frame = requestAnimationFrame(draw);
     };
     resize();
