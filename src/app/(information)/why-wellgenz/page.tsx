@@ -1,4 +1,5 @@
 import { ClosingCTA } from "@/components/closing-cta";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-seo";
 import { ArrowDown, ArrowUpRight, Check, FileText, Globe2, LockKeyhole, Mail, MessageSquare, SlidersHorizontal, UsersRound } from "lucide-react";
@@ -22,41 +23,6 @@ const teams = [
   { title: "Growing companies", icon: Globe2, headline: "A place for your next chapter.", text: "As more roles open, separate posting and review routines become harder to coordinate. Branded career pages and shared application stages give growing teams a repeatable starting point for each search.", points: ["Custom-branded company career portals", "One-click publishing and automatic career page updates", "Recruitment analytics and pipeline visibility"] },
 ];
 
-function PeopleSketch() {
-  return <svg className="why-people-sketch" viewBox="0 0 520 400" fill="none" aria-hidden="true">
-    <ellipse cx="260" cy="329" rx="181" ry="24" fill="#ded0ec" opacity=".5"/>
-    <path d="M85 165C82 76 174 39 260 64C363 30 452 92 433 183" stroke="#b59aca" strokeWidth="1.5" strokeDasharray="5 7"/>
-    <path d="M108 273C52 193 87 123 163 114M411 272C459 203 430 125 359 114" stroke="#b59aca" strokeWidth="1.5" strokeDasharray="5 7"/>
-    <g stroke="#42304f" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M186 262L196 188Q207 167 234 169H283Q313 171 322 199L335 266" fill="#a58ac3"/>
-      <path d="M235 171V152H282V173L261 194Z" fill="#f1cdb9"/>
-      <path d="M228 109Q226 78 257 77Q295 77 293 115L288 143Q280 162 260 163Q238 160 232 140Z" fill="#f1cdb9"/>
-      <path d="M230 118Q218 102 231 84Q248 65 274 77Q301 80 296 112L285 105L279 92Q258 111 230 108Z" fill="#42304f"/>
-      <path d="M245 123V128M276 123V128M257 143Q264 148 271 141"/>
-      <path d="M220 203L211 243L243 257M299 204L312 239L283 255"/>
-      <path d="M77 294L86 232Q98 207 127 208Q157 208 169 235L180 290" fill="#ddd0ee"/>
-      <path d="M111 212V194H142V214L128 229Z" fill="#dca887"/>
-      <path d="M95 160Q91 128 122 127Q158 126 157 163L150 190Q142 206 125 203Q103 199 100 182Z" fill="#dca887"/>
-      <path d="M96 177Q76 155 91 132Q109 109 140 125Q165 128 161 167L150 153Q140 155 127 143Q112 159 99 160Z" fill="#42304f"/>
-      <path d="M112 168V172M138 166V170M121 186Q129 190 135 182"/>
-      <path d="M345 296L352 233Q362 211 391 209Q421 210 436 236L444 298" fill="#c9b6df"/>
-      <path d="M376 214V195H407V216L392 230Z" fill="#f1cdb9"/>
-      <path d="M361 164Q359 133 387 131Q420 130 423 160L417 190Q410 207 392 207Q371 203 367 186Z" fill="#f1cdb9"/>
-      <path d="M361 175Q345 163 355 143Q362 121 391 123Q429 120 430 154L420 171L414 149Q389 162 366 149Z" fill="#42304f"/>
-      <path d="M378 170V174M404 168V172M387 190Q394 195 402 187"/>
-      <path d="M146 256L365 252L404 321L111 326Z" fill="#fbf9ff"/>
-      <path d="M112 326V336M403 321V333"/>
-      <path d="M204 264L251 263L268 296L218 299Z" fill="#e9dff2"/>
-      <path d="M218 276L241 275M223 284L246 283M227 291L241 290" stroke="#a58ac3"/>
-      <path d="M286 268L322 268L330 285L294 285Z" fill="#ece4f6"/>
-      <path d="M91 251L115 283L158 280M435 252L413 286L368 285"/>
-      <path d="M158 280L174 277L184 282L174 287L158 286M368 285L351 281L341 285L353 292L368 291" fill="#f1cdb9"/>
-      <path d="M332 297V280H349V296Q340 306 332 297ZM349 283Q362 282 358 293L349 295" fill="#e9dff2"/>
-    </g>
-    <path d="M168 64L172 56M176 69L184 66M350 67L346 58" stroke="#7953a0" strokeWidth="2" strokeLinecap="round"/>
-  </svg>;
-}
-
 function PrincipleArt({ index }: { index: number }) {
   if (index === 0) return <div className="why-context-art" aria-hidden="true"><div className="why-art-avatar">A</div><div><strong>A candidate. In context.</strong><span>Application · Resume · Team notes</span></div><div className="why-context-tags"><span><FileText size={14}/>Experience</span><span><MessageSquare size={14}/>Review notes</span><span><Check size={14}/>Next step</span></div></div>;
   if (index === 1) return <div className="why-judgment-art" aria-hidden="true"><span><SlidersHorizontal size={20}/>Role-specific criteria</span><div><i/><i/><i/></div><strong><UsersRound size={18}/>Your team’s perspective</strong><p>Evidence for the conversation.<br/>People behind every profile.</p></div>;
@@ -68,7 +34,7 @@ export default function WhyWellgenz() {
   return <main id="main" className="product-pages why-editorial"><ProductProgress/>
     <section className="why-hero container">
       <Reveal className="why-hero-copy"><h1>Recruitment with<br/><em>room for people.</em></h1><p>Choose a recruitment platform that keeps candidate information, team responsibilities, and communication in view. Wellgenz supports the administrative work while your people assess the person.</p><div className="why-hero-actions"><AppLink>Access Dashboard</AppLink><a href="#our-approach">Our approach<ArrowDown size={16} aria-hidden="true"/></a></div></Reveal>
-      <Reveal className="why-hero-art" delay={.1}><div className="why-art-stage"><PeopleSketch/></div><div className="why-art-footer"><p className="why-art-caption">Connected work.<em>Considered hiring.</em></p><ul className="why-art-notes"><li><MessageSquare size={15} aria-hidden="true"/>Better context</li><li><UsersRound size={15} aria-hidden="true"/>Human decisions</li></ul></div></Reveal>
+      <Reveal className="why-hero-art" delay={.1}><div className="why-art-stage why-art-stage-painted"><Image className="why-hero-painting" src="/images/painted/why-three-chairs.webp" alt="" width={1200} height={900} priority sizes="(max-width: 759px) min(100vw - 32px, 490px), 45vw"/></div><div className="why-art-footer"><p className="why-art-caption">Connected work.<em>Considered hiring.</em></p><ul className="why-art-notes"><li><MessageSquare size={15} aria-hidden="true"/>Better context</li><li><UsersRound size={15} aria-hidden="true"/>Human decisions</li></ul></div></Reveal>
     </section>
     <div className="container">
       <Reveal className="why-manifesto"><p>A hiring process should bring<br/><span>people into focus.</span></p><span>Present the opportunity. Understand the applicant.<br/>Keep the conversation moving.</span></Reveal>

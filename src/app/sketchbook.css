@@ -67,7 +67,7 @@ footer::before{content:"";position:absolute;top:-6px;left:50%;width:min(1180px,c
   .sketch-motion :is(.legal-page,.not-found-copy,.fd-hero) h1::after{animation:sk-doodle 1.05s .35s cubic-bezier(.65,0,.35,1) both}
 
   /* Hero drawings appear under a brush stroke, once, as the page opens. */
-  .sketch-motion :is(.be-mural-picture,.fo-art-frame,.fd-illustration,.hiw-mural,.faq-panorama,.be-contact-picture) img,.sketch-motion .why-people-sketch{-webkit-mask:url("/images/sketchbook/reveal-mask.svg") center/100% 100% no-repeat;mask:url("/images/sketchbook/reveal-mask.svg") center/100% 100% no-repeat}
+  .sketch-motion :is(.be-mural-picture,.fo-art-frame,.fd-illustration,.hiw-mural,.faq-panorama,.be-contact-picture) img,.sketch-motion .why-hero-painting{-webkit-mask:url("/images/sketchbook/reveal-mask.svg") center/100% 100% no-repeat;mask:url("/images/sketchbook/reveal-mask.svg") center/100% 100% no-repeat}
 
   @supports (animation-timeline:view()){
     main h2>em,.wellgenz-home section h2>span{animation:sk-marker linear both;animation-timeline:view();animation-range:entry 35% cover 42%}
@@ -140,3 +140,7 @@ main .be-location{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-templa
   }
 }
 @keyframes sk-develop{from{filter:grayscale(1) contrast(.92) brightness(1.07)}to{filter:none}}
+
+/* Why Wellgenz: the painted table fills the hero card, edge to edge. */
+.why-art-stage.why-art-stage-painted{padding:0}
+.why-hero-painting{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
