@@ -25,6 +25,9 @@ const config: NextConfig = {
           ];
         },
       }),
+  experimental: {
+    agentUpgrade: "security",
+  },
   poweredByHeader: false,
   allowedDevOrigins: [
     "*.ngrok-free.app",
