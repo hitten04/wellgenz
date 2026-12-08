@@ -1,0 +1,79 @@
+/* Product films: one large overview film, three smaller films that open in a large player. */
+/* The paper surface every light home section shares (home-surfaces.css). */
+.wellgenz-home .home-videos{position:relative;isolation:isolate;background:var(--grain),var(--surface-paper);padding-block:56px 64px}
+.wellgenz-home .home-videos .home-centered-heading{margin-bottom:26px}
+.home-videos .section-heading{max-width:900px}
+.wellgenz-home .home-videos .section-heading h2{font-size:clamp(32px,3.4vw,44px);letter-spacing:-.7px;line-height:1.16}
+.wellgenz-home .home-videos .section-description{margin-top:14px;max-width:600px;font-size:18px;line-height:1.65}
+
+.product-tour{min-width:0}
+.product-tour .tour-featured{max-width:1040px;margin:0 auto;border:1px solid #e3dbe9;border-radius:20px;overflow:hidden;background:#fcfbff;box-shadow:0 24px 60px -34px #39214c40}
+.product-tour .tour-stage{position:relative;aspect-ratio:16/9;background:#f7f5fa}
+.product-tour .tour-video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#f7f5fa}
+.product-tour .tour-play-large{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;border:0;background:linear-gradient(180deg,#24212b00 55%,#24212b1f);cursor:pointer}
+.product-tour .tour-play-large span{display:flex;align-items:center;justify-content:center;width:84px;height:84px;padding-left:5px;border-radius:50%;background:var(--violet);color:var(--white);box-shadow:0 0 0 10px #7953b42e,0 18px 40px -12px #39214c80;transition:transform .18s,box-shadow .18s}
+.product-tour .tour-play-large:hover span{transform:scale(1.06);box-shadow:0 0 0 14px #7953b42e,0 18px 40px -12px #39214c80}
+.product-tour .tour-featured-caption{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px;border-top:1px solid #e3dbe9}
+.product-tour .tour-featured-caption div{display:grid;gap:4px;min-width:0}
+.product-tour .tour-featured-caption strong{font-size:20px;line-height:1.3;font-weight:550;letter-spacing:-.3px;color:var(--ink)}
+.product-tour .tour-featured-caption span{font-size:15px;line-height:1.55;color:var(--muted)}
+.product-tour .tour-expand{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;min-height:44px;padding:10px 16px;border:1px solid #e1d5ed;border-radius:10px;background:var(--white);color:#6537a6;font-size:15px;font-weight:550;line-height:1.4;cursor:pointer;transition:background .18s,border-color .18s}
+.product-tour .tour-expand:hover{background:#f0ebf4;border-color:#d5c6e6}
+
+.product-tour .tour-films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;margin:20px auto 0;padding:0;list-style:none}
+.product-tour .tour-card{position:relative;min-width:0;border:1px solid #e3dbe9;border-radius:20px;overflow:hidden;background:#fcfbff;transition:transform .18s,box-shadow .18s,border-color .18s}
+.product-tour .tour-card:hover{transform:translateY(-3px);border-color:#d5c6e6;box-shadow:0 18px 40px -26px #39214c55}
+.product-tour .tour-thumb{position:relative;aspect-ratio:16/9;background:#f7f5fa;border-bottom:1px solid #eee6f0}
+.product-tour .tour-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.product-tour .tour-play-small{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:-26px 0 0 -26px;padding-left:3px;border-radius:50%;background:var(--violet);color:var(--white);box-shadow:0 0 0 7px #7953b42e,0 12px 28px -10px #39214c80;transition:transform .18s}
+.product-tour .tour-card:hover .tour-play-small{transform:scale(1.08)}
+.product-tour .tour-time{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:999px;background:#24212bcc;color:var(--white);font-size:12px;font-weight:550;line-height:1.4}
+.product-tour .tour-card h3{margin:0;padding:16px 18px 0;font-size:18px;line-height:1.3;font-weight:550;letter-spacing:-.2px;color:var(--ink)}
+.product-tour .tour-card h3 button{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.product-tour .tour-card h3 button::after{content:"";position:absolute;inset:0;border-radius:20px}
+.product-tour .tour-card p{margin:6px 0 0;padding:0 18px 18px;font-size:14px;line-height:1.55;color:var(--muted)}
+.product-tour .tour-note{margin:16px auto 0;max-width:1040px;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
+
+.product-tour .tour-play-large:focus-visible,.product-tour .tour-expand:focus-visible,.product-tour .tour-close:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.product-tour .tour-card:has(button:focus-visible){outline:2px solid var(--violet);outline-offset:3px}
+.product-tour .tour-card h3 button:focus-visible{outline:none}
+
+.tour-dialog{margin:auto;width:min(1200px,calc(100vw - 48px));max-width:none;max-height:calc(100vh - 48px);padding:0;border:0;border-radius:20px;background:#fcfbff;box-shadow:0 40px 100px -30px #1a102a99;overflow:hidden}
+.tour-dialog::backdrop{background:#211d2bcc;backdrop-filter:blur(4px)}
+.tour-dialog[open]{animation:tour-dialog-in .22s ease-out}
+.tour-dialog .tour-dialog-frame{display:flex;flex-direction:column}
+.tour-dialog .tour-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 22px;border-bottom:1px solid #e3dbe9}
+.tour-dialog .tour-dialog-bar strong{font-size:17px;line-height:1.4;font-weight:550;color:var(--ink)}
+.tour-dialog .tour-close{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
+.tour-dialog .tour-close:hover{background:#f0ebf4;color:var(--violet)}
+.tour-dialog .tour-close:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.tour-dialog .tour-video{display:block;width:100%;max-height:calc(100vh - 140px);aspect-ratio:16/9;background:#f7f5fa}
+@keyframes tour-dialog-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+@media(max-width:1000px) and (min-width:760px){
+.product-tour .tour-films{gap:14px}
+.product-tour .tour-card h3{font-size:16px;padding:14px 14px 0}
+.product-tour .tour-card p{padding:0 14px 14px;font-size:13px}
+}
+@media(max-width:759px){
+.wellgenz-home .home-videos{padding-block:36px 44px}
+.wellgenz-home .home-videos .home-centered-heading{margin-bottom:22px}
+.wellgenz-home .home-videos .section-heading h2{font-size:clamp(30px,7.5vw,40px);letter-spacing:-.5px;max-width:450px}
+.wellgenz-home .home-videos .section-description{font-size:17px;line-height:1.65;margin-top:12px;max-width:400px}
+.product-tour .tour-featured{border-radius:17px}
+.product-tour .tour-play-large span{width:64px;height:64px}
+.product-tour .tour-play-large span svg{width:24px;height:24px}
+.product-tour .tour-featured-caption{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 18px}
+.product-tour .tour-featured-caption strong{font-size:18px}
+.product-tour .tour-films{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+.product-tour .tour-card,.product-tour .tour-card h3 button::after{border-radius:17px}
+.tour-dialog{width:calc(100vw - 20px);max-height:calc(100vh - 20px);border-radius:17px}
+.tour-dialog .tour-dialog-bar{padding:8px 8px 8px 16px}
+.tour-dialog .tour-dialog-bar strong{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+.product-tour .tour-card,.product-tour .tour-play-large span,.product-tour .tour-play-small,.product-tour .tour-expand{transition:none}
+.product-tour .tour-card:hover{transform:none}
+.product-tour .tour-play-large:hover span,.product-tour .tour-card:hover .tour-play-small{transform:none}
+.tour-dialog[open]{animation:none}
+}
