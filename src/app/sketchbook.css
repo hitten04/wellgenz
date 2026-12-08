@@ -1,0 +1,146 @@
+/* Living sketchbook: the shared layer that makes every page feel drawn by hand.
+   Ink washes sit behind the content, headings get pencil swashes and marker
+   strokes, doodles draw themselves as sections scroll in, hero drawings are
+   revealed with a brush stroke and paper cards lift under the pointer.
+   Every effect has a still, fully drawn state for reduced motion and for
+   browsers without scroll-driven animations. */
+
+/* Paper: a faint grain over the whole site. */
+body{background-image:url("/images/textures/grain.svg");background-size:200px 200px}
+
+/* Ink washes behind the top of every inner page, drifting very slowly. */
+main.product-pages{position:relative;isolation:isolate;overflow-x:clip}
+main.product-pages::before,main.product-pages::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/contain no-repeat}
+main.product-pages::before{top:-70px;right:-7vw;width:min(780px,66vw);aspect-ratio:9/7;background-image:url("/images/sketchbook/ink-bloom-a.webp");opacity:.42}
+main.product-pages::after{top:min(820px,120vh);left:-12vw;width:min(640px,60vw);aspect-ratio:9/7;background-image:url("/images/sketchbook/ink-bloom-b.webp");opacity:.3}
+/* Legal pages: a single quiet wash. */
+main.legal-page{position:relative;isolation:isolate;overflow-x:clip}
+main.legal-page::before{content:"";position:absolute;z-index:-1;top:-60px;right:-18vw;width:min(620px,70vw);aspect-ratio:9/7;background:url("/images/sketchbook/ink-bloom-b.webp") center/contain no-repeat;opacity:.28;pointer-events:none}
+@media(max-width:759px){
+  main.product-pages::before{top:-30px;right:-30vw;width:115vw;opacity:.34}
+  main.product-pages::after{display:none}
+}
+
+/* Headlines: the violet phrase gets a pencil swash drawn under it. */
+.product-pages h1 em{background:url("/images/sketchbook/swash.svg") no-repeat 0 100%/100% .26em;padding-bottom:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Headlines without a violet phrase get the swash under the whole heading. */
+.legal-page h1::after,.not-found-copy h1::after,.fd-hero h1::after{content:"";display:block;width:min(100%,5.6em);height:.24em;margin-top:.14em;background:url("/images/sketchbook/swash.svg") 0 0/100% 100% no-repeat}
+.not-found-copy h1::after{margin-inline:auto}
+
+/* Section headings: a marker stroke behind the violet phrase. */
+main h2>em,.wellgenz-home section h2>span{background:url("/images/sketchbook/marker.svg") no-repeat 0 72%/100% .72em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* On dark sections the stroke turns light and sits under the words, not through them. */
+.wellgenz-home :is(.heading-light,.home-matching,.home-final-section) h2>span{background-image:url("/images/sketchbook/marker-light.svg");background-position:0 104%;background-size:100% .38em;--sk-mh:.38em}
+main .closing-cta h2>em,main .closing-cta h2>span{background:none}
+
+/* Doodles: a spark or a looped arrow finishes alternate section headings. */
+main section:nth-of-type(odd) h2:has(>em,>span)::after,main section:nth-of-type(even) h2:has(>em,>span)::after{content:"";position:absolute;margin:-.14em 0 0 .14em;background:center/contain no-repeat;pointer-events:none}
+main section:nth-of-type(odd) h2:has(>em,>span)::after{width:.6em;height:.6em;background-image:url("/images/sketchbook/spark.svg")}
+main section:nth-of-type(even) h2:has(>em,>span)::after{width:1.15em;height:.55em;margin-top:.12em;background-image:url("/images/sketchbook/loop-arrow.svg")}
+.heading-light h2::after,.home-matching h2::after,.closing-cta h2::after{filter:brightness(2.4) saturate(.5)}
+main section.closing-cta-section:nth-of-type(n) h2:has(>em,>span)::after{display:none}
+@media(max-width:759px){main section:nth-of-type(even) h2:has(>em,>span)::after{display:none}}
+
+/* Shared call to action: a wash of ink peeks out behind the card. */
+.closing-cta-section{position:relative;isolation:isolate}
+.closing-cta-section::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-30px;width:min(1240px,104vw);height:min(330px,40vw);translate:-50% 0;background:url("/images/sketchbook/ink-strip.webp") center/100% 100% no-repeat;opacity:.55;pointer-events:none}
+
+.wellgenz-home .home-final-section::before{content:"";position:absolute;z-index:-1;left:50%;bottom:20px;width:min(1240px,104vw);height:min(330px,40vw);translate:-50% 0;background:url("/images/sketchbook/ink-strip.webp") center/100% 100% no-repeat;opacity:.5;pointer-events:none}
+
+/* Footer: a hand-drawn rule instead of a straight border. */
+footer{position:relative}
+footer::before{content:"";position:absolute;top:-6px;left:50%;width:min(1180px,calc(100% - 32px));height:12px;translate:-50% 0;background:url("/images/textures/pencil-rule.svg") center/100% 100% no-repeat;pointer-events:none}
+
+/* The pointer's ink trail (drawn from script on fine pointers only). */
+.sketch-ink-trail{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none}
+
+/* The page rail: a pencil line in the left margin that draws as you read. */
+.sketch-rail{display:none}
+
+/* Paper cards lift toward the pointer (rotation is set from script). */
+.sk-tilt{transition:rotate .35s cubic-bezier(.2,.8,.2,1),translate .35s cubic-bezier(.2,.8,.2,1);will-change:rotate}
+
+@media(prefers-reduced-motion:no-preference){
+  main.product-pages::before{animation:sk-drift 38s ease-in-out infinite alternate}
+  main.product-pages::after{animation:sk-drift 46s ease-in-out -12s infinite alternate-reverse}
+  .sketch-motion .product-pages h1 em{animation:sk-swash 1.05s .35s cubic-bezier(.65,0,.35,1) both}
+  .sketch-motion :is(.legal-page,.not-found-copy,.fd-hero) h1::after{animation:sk-doodle 1.05s .35s cubic-bezier(.65,0,.35,1) both}
+
+  /* Hero drawings appear under a brush stroke, once, as the page opens. */
+  .sketch-motion :is(.be-mural-picture,.fo-art-frame,.fd-illustration,.hiw-mural,.faq-panorama,.be-contact-picture) img,.sketch-motion .why-hero-painting{-webkit-mask:url("/images/sketchbook/reveal-mask.svg") center/100% 100% no-repeat;mask:url("/images/sketchbook/reveal-mask.svg") center/100% 100% no-repeat}
+
+  @supports (animation-timeline:view()){
+    main h2>em,.wellgenz-home section h2>span{animation:sk-marker linear both;animation-timeline:view();animation-range:entry 35% cover 42%}
+    main section h2:has(>em,>span)::after{animation:sk-doodle linear both;animation-timeline:view();animation-range:entry 55% cover 48%}
+    .closing-cta-section::before{animation:sk-wash linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  }
+  @supports (animation-timeline:scroll()){
+    @media(min-width:1440px) and (hover:hover){
+      .sketch-rail{display:block;position:fixed;z-index:2;left:calc((100vw - 1320px)/2 - 46px);top:120px;bottom:48px;width:24px;pointer-events:none}
+      .sketch-rail::before{content:"";position:absolute;inset:0;background:url("/images/sketchbook/rail.svg") top/24px 100% no-repeat;animation:sk-rail linear both;animation-timeline:scroll(root)}
+      .sketch-rail::after{content:"";position:absolute;left:0;width:24px;height:44px;translate:0 -100%;background:url("/images/sketchbook/pencil.svg") center/contain no-repeat;animation:sk-pencil linear both;animation-timeline:scroll(root)}
+    }
+  }
+}
+@keyframes sk-drift{from{translate:0 0;rotate:0deg;scale:1}to{translate:-28px 22px;rotate:-4deg;scale:1.06}}
+@keyframes sk-swash{from{background-size:0% .26em}to{background-size:100% .26em}}
+@keyframes sk-marker{from{background-size:0% var(--sk-mh,.72em)}to{background-size:100% var(--sk-mh,.72em)}}
+@keyframes sk-doodle{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes sk-wash{from{opacity:0;scale:.9 .7}to{opacity:.55;scale:1}}
+@keyframes sk-rail{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sk-pencil{from{top:0}to{top:100%}}
+
+@media print{main.product-pages::before,main.product-pages::after,main.legal-page::before,.closing-cta-section::before,footer::before,.sketch-rail{display:none}}
+
+/* Washi tape holds the About mural onto the page. */
+.be-mural-picture::before,.be-mural-picture::after{content:"";position:absolute;z-index:3;width:96px;height:24px;background:url("/images/sketchbook/tape.svg") center/100% 100% no-repeat;pointer-events:none}
+.be-mural-picture::before{top:-10px;left:18%;rotate:-4deg}
+.be-mural-picture::after{top:-8px;right:16%;rotate:5deg}
+
+/* Paper cards are traced a second time in pencil, slightly off their edge. */
+:is(.be-value,.fo-feature-card,.fd-related-card,.why-team){position:relative}
+:is(.be-value,.fo-feature-card,.fd-related-card,.why-team)::after{content:"";position:absolute;inset:-5px -6px -6px -4px;background:url("/images/sketchbook/rough-rect.svg") 0 0/100% 100% no-repeat;pointer-events:none;transition:translate .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+:is(.be-value,.fo-feature-card,.fd-related-card,.why-team):hover::after{translate:3px 3px;opacity:.7}
+
+/* Home hero: an ink wash pooled under the table and a spark after the headline. */
+.wellgenz-home .home-spatial-hero::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-40px;width:min(1400px,120vw);height:min(420px,46vw);translate:-50% 0;background:url("/images/sketchbook/ink-strip.webp") center/100% 100% no-repeat;opacity:.38;pointer-events:none}
+.wellgenz-home .home-spatial-hero h1::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.08em;vertical-align:.7em;background:url("/images/sketchbook/spark.svg") center/contain no-repeat}
+@media(prefers-reduced-motion:no-preference){
+  .sketch-motion .wellgenz-home .home-spatial-hero h1::after{animation:sk-pop .7s 1.35s cubic-bezier(.3,1.6,.5,1) both}
+  .sketch-motion .be-mural-picture::before,.sketch-motion .be-mural-picture::after{animation:sk-tape .5s 1.7s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes sk-pop{from{scale:0;rotate:-90deg}to{scale:1;rotate:0deg}}
+@keyframes sk-tape{from{opacity:0;scale:1.25}to{opacity:1;scale:1}}
+@media(max-width:759px){.be-mural-picture::before,.be-mural-picture::after{width:70px;height:18px}}
+.faq-editorial .faq-hero p{color:#63566b}
+
+/* Painted plates: Firefly paintings mounted on paper with tape and a pencil trace.
+   As one scrolls in, it develops from a grey pencil study into full colour. */
+.sk-painting{position:relative;padding:10px;background:#fffdf9;border:1px solid #e7deef;border-radius:8px;box-shadow:0 24px 46px -32px rgba(48,26,78,.5)}
+.sk-painting>img{display:block;width:100%;height:auto;border-radius:3px}
+.sk-painting::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;width:104px;height:26px;translate:-50% 0;rotate:-3deg;background:url("/images/sketchbook/tape.svg") center/100% 100% no-repeat;pointer-events:none}
+.sk-painting::after{content:"";position:absolute;inset:-6px -7px -7px -5px;background:url("/images/sketchbook/rough-rect.svg") 0 0/100% 100% no-repeat;pointer-events:none;opacity:.8}
+.home-pipeline-story>.home-art.sk-painting{overflow:visible;border-radius:8px;border-color:#e7deef;background:#fffdf9}
+.home-pipeline-story .home-art.sk-painting>img{max-height:none;object-fit:initial}
+
+/* How it works: the intake painting spans the section above its two routes. */
+.hiw-intake-art{grid-column:1/-1;margin-bottom:8px}
+
+/* Contact: the riverfront painting stands beside the city note and the map. */
+main .be-location{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-areas:"art copy" "art map";row-gap:34px}
+.be-location-copy{grid-area:copy}.be-location-art{grid-area:art;align-self:center}.be-location-map{grid-area:map}
+@media(max-width:759px){
+  main .be-location{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art" "map";row-gap:26px}
+  .sk-painting{padding:7px}.sk-painting::before{width:78px;height:20px;top:-9px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .sketch-motion .sk-painting>img{animation:sk-develop linear both;animation-timeline:view();animation-range:entry 5% cover 38%}
+  }
+}
+@keyframes sk-develop{from{filter:grayscale(1) contrast(.92) brightness(1.07)}to{filter:none}}
+
+/* Why Wellgenz: the painted table fills the hero card, edge to edge. */
+.why-art-stage.why-art-stage-painted{padding:0}
+.why-hero-painting{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}

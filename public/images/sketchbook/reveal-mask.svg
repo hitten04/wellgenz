@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+<filter id="r" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="46"/></filter>
+<path d="M-80 -60 L1080 10 L1080 60 L-80 130 L-80 180 L1080 250 L1080 300 L-80 370 L-80 420 L1080 490 L1080 540 L-80 610 L-80 660 L1080 730" pathLength="1" fill="none" stroke="#000" stroke-width="190" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0" filter="url(#r)"><animate attributeName="stroke-dashoffset" values="1;0" dur="1.9s" begin="0s" calcMode="spline" keySplines=".55 0 .25 1" keyTimes="0;1" fill="freeze"/></path>
+<rect width="1000" height="600" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.85;1" dur="2.4s" fill="freeze"/></rect>
+</svg>

@@ -14,12 +14,14 @@ import { HomeAudiences } from "@/components/home-audiences";
 import { Reveal } from "@/components/reveal";
 import { HomeMotion } from "@/components/home-motion";
 import { HomeFaq } from "@/components/home-faq";
+import { HomeSurfaces } from "@/components/home-surfaces";
 import { ProductProgress } from "@/components/product-motion";
 import { JsonLd, organizationId } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./home-refresh.css";
 import "./home-hero-3d.css";
 import "./hiring-studio.css";
+import "./home-surfaces.css";
 
 export const metadata: Metadata = pageMetadata("/");
 
@@ -40,10 +42,11 @@ export default function Home() {
   return <HomeMotion><main id="main" className="wellgenz-home">
     <ProductProgress />
     <JsonLd data={softwareApplication} />
+    <HomeSurfaces />
     <section id="top" className="hero section-anchor home-spatial-hero">
       <div className="container hero-grid">
         <div className="hero-copy spatial-hero-copy">
-          <h1>From first resume <span>to final offer.</span></h1>
+          <h1>From first resume <span>to final offer.<svg className="hero-stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength={1} d="M3 9.5C48 5.2 96 3.6 150 4.6c46 .8 92 2.9 147 1.6"/></svg></span></h1>
           <p className="hero-description">Publish jobs, match candidates with AI, and manage interviews and hiring emails in one recruitment platform. Your team stays in control of every decision.</p>
           <div className="hero-actions"><AppLink>Access Dashboard</AppLink><a className="spatial-hero-secondary" href="#how-it-works"><span>See how it works</span><ArrowDown size={16} aria-hidden="true"/></a></div>
           <p className="spatial-hero-audience">For HR teams, recruiters, and growing companies.</p>
@@ -54,13 +57,17 @@ export default function Home() {
 
     <section id="features" className="section section-anchor home-features">
       <div className="container">
-        <Reveal className="home-centered-heading"><SectionHeading title={<>Less busywork. <span>More connection.</span></>}>Review candidates, schedule interviews, send hiring emails, and publish jobs. Four everyday recruitment workflows, one place.</SectionHeading></Reveal>
+        <Reveal className="home-centered-heading"><SectionHeading light title={<>Less busywork. <span>More connection.</span></>}>Review candidates, schedule interviews, send hiring emails, and publish jobs. Four everyday recruitment workflows, one place.</SectionHeading></Reveal>
         <Reveal><HiringStudio /></Reveal>
 
       </div>
     </section>
 
     <section id="how-it-works" className="section workflow-section section-anchor editorial-workflow home-journey">
+      <svg className="journey-route-line" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <mask id="journey-route-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1640" height="960"><path className="route-reveal" pathLength={1} vectorEffect="non-scaling-stroke" d="M-30 318 C40 312 96 262 84 214 C74 174 30 170 22 204 C14 240 70 262 118 300 C190 356 236 470 300 560 C420 730 1040 760 1240 690 C1330 658 1376 610 1392 548 C1404 500 1376 470 1350 486 C1322 504 1342 560 1384 610 C1420 652 1446 700 1470 770"/></mask>
+        <path className="route-ink" mask="url(#journey-route-mask)" vectorEffect="non-scaling-stroke" d="M-30 318 C40 312 96 262 84 214 C74 174 30 170 22 204 C14 240 70 262 118 300 C190 356 236 470 300 560 C420 730 1040 760 1240 690 C1330 658 1376 610 1392 548 C1404 500 1376 470 1350 486 C1322 504 1342 560 1384 610 C1420 652 1446 700 1470 770"/>
+      </svg>
       <div className="container">
         <div className="journey-intro">
           <Reveal><SectionHeading title={<>One role. <span>A clear way forward.</span></>}>Follow one job opening through the hiring process, from a published role to the next interview, with every step connected.</SectionHeading></Reveal>
@@ -90,7 +97,7 @@ export default function Home() {
     <section id="pipeline" className="section pipeline-section section-anchor home-pipeline">
       <div className="container">
         <div className="home-story-grid home-pipeline-story">
-          <Reveal className="home-art"><Image src="/images/hiring-pipeline.webp" alt="Hiring teammates arranging candidate cards across a recruitment board" width={1536} height={1024} sizes="(max-width: 759px) 90vw, 45vw"/></Reveal>
+          <Reveal className="home-art sk-painting"><Image src="/images/painted/pipeline-board-desk.webp" alt="A sunlit oak table with candidate profile cards arranged in columns like a hiring board, beside a sketchbook of a team in conversation" width={1300} height={975} sizes="(max-width: 759px) 90vw, 45vw"/></Reveal>
           <Reveal><SectionHeading title={<>Applicant tracking.<br /><span>Every stage in view.</span></>}>Use a Kanban recruitment pipeline to see who has applied, who is shortlisted, and which candidates are interviewing or awaiting an offer.</SectionHeading><ul className="home-checks"><li><Check size={16} aria-hidden="true"/>Candidate profiles and notes in context</li><li><Check size={16} aria-hidden="true"/>Clear stages from applied to hired</li><li><Check size={16} aria-hidden="true"/>Progress connected to candidate communication</li></ul><Link className="home-section-link" href="/features/applicant-tracking">Explore applicant tracking<ArrowUpRight size={17} aria-hidden="true"/></Link></Reveal>
         </div>
         <Reveal className="home-pipeline-board"><PipelineVisual /></Reveal>
