@@ -15,6 +15,7 @@ import { Reveal } from "@/components/reveal";
 import { HomeMotion } from "@/components/home-motion";
 import { HomeFaq } from "@/components/home-faq";
 import { HomeSurfaces } from "@/components/home-surfaces";
+import { ProductTour } from "@/components/product-tour";
 import { ProductProgress } from "@/components/product-motion";
 import { JsonLd, organizationId } from "@/components/json-ld";
 import { site } from "@/lib/site";
@@ -22,6 +23,7 @@ import "./home-refresh.css";
 import "./home-hero-3d.css";
 import "./hiring-studio.css";
 import "./home-surfaces.css";
+import "./product-tour.css";
 
 export const metadata: Metadata = pageMetadata("/");
 
@@ -52,6 +54,13 @@ export default function Home() {
           <p className="spatial-hero-audience">For HR teams, recruiters, and growing companies.</p>
         </div>
         <HomeHeroArt />
+      </div>
+    </section>
+
+    <section id="product-tour" className="section section-anchor home-videos">
+      <div className="container">
+        <Reveal className="home-centered-heading"><SectionHeading title={<>Take the tour. <span>See it at work.</span></>}>Short films of the Wellgenz workspace: publishing a role, screening candidates, and scheduling interviews. Each one runs under 40 seconds.</SectionHeading></Reveal>
+        <Reveal><ProductTour /></Reveal>
       </div>
     </section>
 
