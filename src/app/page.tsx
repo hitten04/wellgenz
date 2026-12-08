@@ -97,7 +97,7 @@ export default function Home() {
     <section id="pipeline" className="section pipeline-section section-anchor home-pipeline">
       <div className="container">
         <div className="home-story-grid home-pipeline-story">
-          <Reveal className="home-art"><Image src="/images/hiring-pipeline.webp" alt="Hiring teammates arranging candidate cards across a recruitment board" width={1536} height={1024} sizes="(max-width: 759px) 90vw, 45vw"/></Reveal>
+          <Reveal className="home-art sk-painting"><Image src="/images/painted/pipeline-board-desk.webp" alt="A sunlit oak table with candidate profile cards arranged in columns like a hiring board, beside a sketchbook of a team in conversation" width={1300} height={975} sizes="(max-width: 759px) 90vw, 45vw"/></Reveal>
           <Reveal><SectionHeading title={<>Applicant tracking.<br /><span>Every stage in view.</span></>}>Use a Kanban recruitment pipeline to see who has applied, who is shortlisted, and which candidates are interviewing or awaiting an offer.</SectionHeading><ul className="home-checks"><li><Check size={16} aria-hidden="true"/>Candidate profiles and notes in context</li><li><Check size={16} aria-hidden="true"/>Clear stages from applied to hired</li><li><Check size={16} aria-hidden="true"/>Progress connected to candidate communication</li></ul><Link className="home-section-link" href="/features/applicant-tracking">Explore applicant tracking<ArrowUpRight size={17} aria-hidden="true"/></Link></Reveal>
         </div>
         <Reveal className="home-pipeline-board"><PipelineVisual /></Reveal>
