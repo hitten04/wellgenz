@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/page-seo";
 import Image from "next/image";
 import { SiteLink as Link } from "@/components/site-link";
 import { ArrowDown, ArrowUpRight, Check, Mail, Globe2 } from "lucide-react";
-import { AppLink } from "@/components/ui";
+import { DemoLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ProductProgress } from "@/components/product-motion";
 import { JourneyVisual } from "./journey-visual";
@@ -24,7 +24,7 @@ const outcomes = ["A shared brief for your hiring team.", "A public home for eve
 export default function HowItWorks() {
   return <main id="main" className="product-pages how-editorial"><ProductProgress/>
     <section className="hiw-hero"><div className="container">
-      <Reveal className="hiw-hero-copy"><h1>How hiring works.<br/><em>From role to offer.</em></h1><p>Follow the six steps of a Wellgenz recruitment workflow. Each step explains what your team sets up, what candidates experience, and which information moves forward.</p><div className="hiw-hero-actions"><AppLink>Access Dashboard</AppLink><a href="#journey">Follow the journey<ArrowDown size={16} aria-hidden="true"/></a></div></Reveal>
+      <Reveal className="hiw-hero-copy"><h1>How hiring works.<br/><em>From role to offer.</em></h1><p>Follow the six steps of a Wellgenz recruitment workflow. Each step explains what your team sets up, what candidates experience, and which information moves forward.</p><div className="hiw-hero-actions"><DemoLink/><a href="#journey">Follow the journey<ArrowDown size={16} aria-hidden="true"/></a></div></Reveal>
       <Reveal className="hiw-mural" delay={.1}><Image src="/images/how-hiring-journey-transparent.webp" alt="A hiring team connecting a new opportunity, candidate review, and a welcoming conversation" width={1600} height={571} priority sizes="(max-width: 759px) calc(100vw - 32px), (max-width: 1368px) calc(100vw - 48px), 1320px"/><span className="hiw-mural-note"><Check size={16} aria-hidden="true"/>One role. Shared context.</span><span className="hiw-mural-note hiw-mural-note-right">People, at every step.</span></Reveal>
     </div></section>
     <div className="container">

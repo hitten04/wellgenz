@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, ChartNoAxesCombined, Check, FileText, Globe2, KanbanSquare, NotebookPen, ShieldCheck, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { ProductProgress } from "@/components/product-motion";
 import { Reveal } from "@/components/reveal";
-import { AppLink } from "@/components/ui";
+import { DemoLink } from "@/components/ui";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd, breadcrumbs } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/page-seo";
@@ -48,7 +48,7 @@ export default async function ProductDetail({ params }: Props) {
     <div className="container">
       <nav className="fd-breadcrumb" aria-label="Breadcrumb"><Link href="/features">The toolkit</Link><span aria-hidden="true">/</span><span aria-current="page">{page.name}</span></nav>
       <section className="fd-hero">
-        <Reveal className="fd-hero-copy"><h1>{page.title}</h1><p className="fd-lede">{page.intro}</p><div className="fd-actions"><AppLink>Access Dashboard</AppLink><a href="#feature-details">Explore the details<ArrowDown size={16} aria-hidden="true"/></a></div></Reveal>
+        <Reveal className="fd-hero-copy"><h1>{page.title}</h1><p className="fd-lede">{page.intro}</p><div className="fd-actions"><DemoLink/><a href="#feature-details">Explore the details<ArrowDown size={16} aria-hidden="true"/></a></div></Reveal>
         <Reveal className="fd-hero-art"><div className="fd-illustration"><div className="fd-art-label"><Icon size={17} strokeWidth={1.5} aria-hidden="true"/><span>wellgenz / {page.name.toLowerCase()}</span></div><Image src={`/images/feature-${slug}-sketch.webp`} alt={art.alt} width={1200} height={800} priority sizes="(max-width: 759px) 90vw, 48vw"/></div><span className="fd-art-note"><Check size={15} aria-hidden="true"/>{page.visual[0]}</span></Reveal>
       </section>
       <section id="feature-details" className="fd-details">

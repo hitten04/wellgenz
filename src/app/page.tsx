@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/page-seo";
 import Image from "next/image";
 import { SiteLink as Link } from "@/components/site-link";
 import { ArrowDown, ArrowUpRight, Check, SlidersHorizontal, Sparkles, UsersRound } from "lucide-react";
-import { AppLink, SectionHeading } from "@/components/ui";
+import { DemoLink, SectionHeading } from "@/components/ui";
 import { PipelineVisual } from "@/components/product-visuals";
 import { MatchingDemo } from "@/components/matching-demo";
 import { HomeHeroArt } from "@/components/home-hero-art";
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="hero-copy spatial-hero-copy">
           <h1>From first resume <span>to final offer.<svg className="hero-stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength={1} d="M3 9.5C48 5.2 96 3.6 150 4.6c46 .8 92 2.9 147 1.6"/></svg></span></h1>
           <p className="hero-description">Publish jobs, match candidates with AI, and manage interviews and hiring emails in one recruitment platform. Your team stays in control of every decision.</p>
-          <div className="hero-actions"><AppLink>Access Dashboard</AppLink><a className="spatial-hero-secondary" href="#how-it-works"><span>See how it works</span><ArrowDown size={16} aria-hidden="true"/></a></div>
+          <div className="hero-actions"><DemoLink/><a className="spatial-hero-secondary" href="#how-it-works"><span>See how it works</span><ArrowDown size={16} aria-hidden="true"/></a></div>
           <p className="spatial-hero-audience">For HR teams, recruiters, and growing companies.</p>
         </div>
         <HomeHeroArt />
@@ -128,7 +128,7 @@ export default function Home() {
     </section>
 
     <section className="section home-final-section">
-      <div className="container"><Reveal className="home-final-card"><div className="home-final-copy"><h2>Bring your next role<br/><em>into Wellgenz.</em></h2><p>Open the recruitment application to manage vacancies, review applicants, and coordinate your team’s next hiring actions.</p><AppLink light>Access Dashboard</AppLink><Link href="/contact-us" className="home-final-contact">Have a question? Let’s talk<ArrowUpRight size={15} aria-hidden="true"/></Link></div><div className="home-final-art home-final-ink"><Image src="/images/possibilities-ink.webp" alt="" width={1536} height={1024} sizes="(max-width: 759px) 85vw, 45vw"/><span>Good process.<br/>Great possibilities.</span></div></Reveal></div>
+      <div className="container"><Reveal className="home-final-card"><div className="home-final-copy"><h2>Bring your next role<br/><em>into Wellgenz.</em></h2><p>Book a demo to see how Wellgenz helps your team manage vacancies, review applicants, and coordinate the next hiring actions.</p><DemoLink light/><Link href="/contact-us" className="home-final-contact">Have a question? Let’s talk<ArrowUpRight size={15} aria-hidden="true"/></Link></div><div className="home-final-art home-final-ink"><Image src="/images/possibilities-ink.webp" alt="" width={1536} height={1024} sizes="(max-width: 759px) 85vw, 45vw"/><span>Good process.<br/>Great possibilities.</span></div></Reveal></div>
     </section>
   </main></HomeMotion>;
 }

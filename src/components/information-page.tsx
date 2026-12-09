@@ -1,7 +1,7 @@
 import { ClosingCTA } from "./closing-cta";
 import { PageHeroDiagram } from "./page-hero-diagram";
 import type { ReactNode } from "react";
-import { AppLink } from "./ui";
+import { DemoLink } from "./ui";
 import { ProductProgress, ProductSection } from "./product-motion";
 export function InformationPage({
   title,
@@ -26,7 +26,7 @@ export function InformationPage({
           <div className="page-hero-copy">
             <h1>{title}</h1>
             <p className="product-lede">{intro}</p>
-            <AppLink>Access Dashboard</AppLink>
+            <DemoLink/>
           </div>
           {heroArt ?? <PageHeroDiagram page={name} />}
         </ProductSection>

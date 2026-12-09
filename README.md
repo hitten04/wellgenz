@@ -1,6 +1,6 @@
 # Wellgenz — public marketing website
 
-A premium minimalist recruitment SaaS website for **wellgenz.com**, built with Next.js App Router, TypeScript, Tailwind CSS, Lucide, and Motion. A colorful ivory, violet, peach, and periwinkle visual system pairs a CSS 3D hiring diagram with lightweight animation. The diagram includes a pause control and honors reduced-motion preferences. All recruitment application links lead to **https://app.wellgenz.com**.
+A premium minimalist recruitment SaaS website for **wellgenz.com**, built with Next.js App Router, TypeScript, Tailwind CSS, Lucide, and Motion. A colorful ivory, violet, peach, and periwinkle visual system pairs a CSS 3D hiring diagram with lightweight animation. The diagram includes a pause control and honors reduced-motion preferences. Every call to action leads to the two-step **Book a demo** page at `/book-a-demo`; the website does not link to the recruitment application.
 
 ## Local setup
 
@@ -55,7 +55,7 @@ The product visuals are semantic HTML/CSS and lightweight Lucide icons. The hero
 - The temporary typography wordmark is `Wordmark` in `src/components/ui.tsx`.
 - Next.js serves the locally bundled Geist font; no Google Fonts request is needed.
 - Privacy and terms are explicitly marked as **drafts**, with `noindex` and omission from the sitemap. Finalize them before public launch.
-- `hello@wellgenz.com` is a clearly labeled **placeholder**, not a verified mailbox. Confirm or replace it in `src/lib/site.ts` and remove the footer placeholder note before launch.
+- The contact address is `hire@wellgenz.com`, set once as `contactEmail` in `src/lib/site.ts`.
 
 ## Deployment
 
@@ -117,6 +117,14 @@ The resume illustration contains three persistent fictional candidate cards. Eac
 
 Edit copy in `src/lib/product-pages.ts` and header links in `src/lib/site.ts`. Page-specific palettes live in `src/app/features/features.css`. Motion for React (`motion/react`) powers section entrances, staggered cards, hover feedback, and reading progress; reduced-motion preferences disable these effects. All content remains rendered and readable before JavaScript loads. Landing-page sections and their animations are unchanged.
 
+
+### Book a demo: Calendly
+
+`/book-a-demo` asks for name, work email, phone and a message (all required), then shows the Calendly booking calendar with those details filled in.
+
+1. In Calendly, open the demo event and add two invitee questions in this order: **Phone number**, then **What would you like to see?** The page fills them through `a1` and `a2`.
+2. Set `NEXT_PUBLIC_CALENDLY_URL` to the event link (for example `https://calendly.com/wellgenz/demo`) in `.env` locally or in the hosting build environment, then rebuild. Only `https://calendly.com/...` links are accepted.
+3. Until the variable is set, step two thanks the visitor and offers a ready-made email to `hire@wellgenz.com`, so no request is lost.
 
 ### Contact form: Cloudflare Turnstile
 

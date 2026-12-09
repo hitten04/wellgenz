@@ -1,0 +1,17 @@
+.demo-booking{padding-top:40px}
+.product-pages.brand-editorial .demo-booking h1{font-size:clamp(40px,3.9vw,56px)}
+.demo-step-label{outline-offset:4px}
+.demo-progress{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:0 0 25px;padding:0}
+.demo-progress li{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e2d6e9;border-radius:9px;font-size:13px;color:#88669e;background:#fcfaff}
+.demo-progress li>span{font-size:10px;color:#af95bf}
+.demo-progress li[aria-current=step]{border-color:var(--violet);color:var(--ink);box-shadow:3px 4px 0 #e6dbea}
+.demo-progress li[aria-current=step]>span,.demo-progress li.is-done>span{color:var(--violet)}
+.demo-progress li.is-done{color:#5b4669}
+.demo-schedule{display:flex;flex-direction:column;gap:22px}
+.demo-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;font-size:14px;color:#6e5a7b;overflow-wrap:anywhere}
+.demo-summary strong{font-size:17px;font-weight:500;color:var(--ink)}
+.demo-calendly{display:block;width:100%;min-height:640px;border:1px solid #dcd0e4;border-radius:9px;background:#fff}
+.demo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px}
+.demo-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14px;color:var(--violet);cursor:pointer}
+.demo-back:hover{text-decoration:underline}
+@media(max-width:759px){.demo-booking{padding-top:10px;gap:0}.demo-booking>.be-contact-guidance{display:contents}.demo-booking>.be-contact-guidance>h1{order:1}.demo-booking>.be-contact-guidance>p{order:2}.demo-booking>.be-form-paper{order:3}.demo-booking .be-message-prompts{order:4;margin-top:40px}.demo-booking .be-direct-email{order:5}.demo-progress li{padding:10px 12px;font-size:12px}}

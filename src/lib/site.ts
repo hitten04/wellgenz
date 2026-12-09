@@ -1,10 +1,9 @@
 export const site = {
   name: "Wellgenz",
   url: "https://wellgenz.com",
-  appUrl: "https://app.wellgenz.com",
+  demoPath: "/book-a-demo",
   description: "Manage jobs, track applicants, match resumes with AI, schedule Meet or Zoom interviews, and automate hiring emails with Wellgenz recruitment software.",
-  // PLACEHOLDER: owner must verify this mailbox before public launch.
-  contactEmail: "hello@wellgenz.com",
+  contactEmail: "hire@wellgenz.com",
 };
 export const navigation = [
   { label: "Features", href: "/features" },
@@ -22,7 +21,7 @@ export const faqs = [
   { question: "Does Wellgenz support interview scheduling?", answer: "Yes. Schedule online interviews using Google Meet or Zoom. Choose the interviewer, date, time, and meeting link, then coordinate the details alongside candidate profiles and recruitment stages." },
   { question: "What candidate emails can Wellgenz automate?", answer: "Wellgenz supports hiring email automation for shortlisted candidates, interview communication, offer letter emails, and rejection messages. These capabilities help keep candidate communication connected with your company’s hiring process." },
   { question: "Can candidates submit resumes by email?", answer: "Yes. The recruitment product supports an email-based hiring process in which candidates send their resumes by email. Bring those applications into the hiring workflow alongside career portal applicants. This marketing website does not receive or process resumes." },
-  { question: "Where do I access the recruitment application?", answer: "Use Login or Access Dashboard to open app.wellgenz.com. This website introduces Wellgenz; jobs, candidates, interviews, and company settings are managed in the separate recruitment application." },
+  { question: "How do we get started with Wellgenz?", answer: "Book a demo from this website. Share a few details about your team, pick a time, and we will walk you through the recruitment application and set up access for your company. Jobs, candidates, interviews, and company settings are managed in that application." },
 ];
 
 // Homepage answers are concise introductions; the FAQ page keeps the detailed guidance.
@@ -34,5 +33,5 @@ export const homeFaqs = [
   { question: "Which online interview tools are supported?", answer: "Schedule conversations using Google Meet or Zoom, with the interviewer, date, time, and meeting link kept alongside the hiring workflow." },
   { question: "Which hiring updates can we email?", answer: "Hiring email automation covers shortlist updates, interview communication, offer-letter emails, and rejection messages, so candidates can be informed as their application progresses." },
   { question: "Do applications have to start on the career page?", answer: "No. Wellgenz also supports resumes submitted by email, alongside applications received through your company career portal." },
-  { question: "Where can we sign in to manage hiring?", answer: "Select Login or Access Dashboard to open app.wellgenz.com. Manage your organization’s recruitment in that application after signing in." },
+  { question: "How do we start using Wellgenz?", answer: "Select Book a demo, share a few details and choose a time. We will show you the workspace and set up access for your team." },
 ];

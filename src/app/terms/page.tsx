@@ -17,7 +17,7 @@ export default function Terms() {
         <p>
           Wellgenz (“the Service”, “we”, “us”, or “our”) is an end-to-end recruitment platform. It includes candidate databases, hiring pipelines, AI resume parsing, candidate scoring and matching, online interview scheduling (Google Meet and Zoom), automated hiring communication, branded company career pages, and related recruitment capabilities described on{" "}
           <Link href="/">wellgenz.com</Link> and{" "}
-          <a href="https://app.wellgenz.com" target="_blank" rel="noopener noreferrer">app.wellgenz.com</a>.
+          app.wellgenz.com.
         </p>
       </section>
 
@@ -83,7 +83,7 @@ export default function Terms() {
         <h2>7. Availability and support</h2>
         <p>
           We target 99.9% monthly service uptime, excluding scheduled maintenance announced in advance. Product support is available by email at{" "}
-          <a href="mailto:support@wellgenz.com">support@wellgenz.com</a> on regular business days, with priority assistance for active subscription tiers.
+          <a href="mailto:hire@wellgenz.com">hire@wellgenz.com</a> on regular business days, with priority assistance for active subscription tiers.
         </p>
       </section>
 

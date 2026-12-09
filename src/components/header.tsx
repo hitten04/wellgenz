@@ -69,12 +69,12 @@ export function Header() {
         </nav>
         <motion.a
           className="nav-login"
-          href={site.appUrl}
+          href={site.demoPath}
           whileHover={reduced ? undefined : { scale: 1.03, y: -1 }}
           whileTap={reduced ? undefined : { scale: 0.97 }}
           transition={{ type: "spring", stiffness: 450, damping: 22 }}
         >
-          Login <ArrowUpRight size={15} aria-hidden="true" />
+          Book a demo <ArrowUpRight size={15} aria-hidden="true" />
         </motion.a>
         <button
           ref={toggle}
@@ -135,11 +135,11 @@ export function Header() {
                 transition={{ duration: 0.2 }}
               >
                 <a
-                  href={site.appUrl}
+                  href={site.demoPath}
                   className="mobile-nav-login-btn"
                   onClick={() => setOpen(false)}
                 >
-                  <span>Login to Workspace</span>
+                  <span>Book a demo</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </motion.div>
