@@ -13,7 +13,7 @@
 .fo-hero-art{position:relative;isolation:isolate;padding:17px 8px 25px 0;min-width:0}
 .fo-hero-art::before{content:"";position:absolute;inset:5px 8px 38px 25px;border-radius:17px;background:#d6c4e7;transform:rotate(3deg);z-index:-1}
 .fo-art-frame{border:1px solid var(--ink);border-radius:20px;background:var(--paper);overflow:hidden;box-shadow:6px 7px 0 var(--ink)}
-.fo-art-frame>img{display:block;width:100%;height:auto;aspect-ratio:1.33;object-fit:contain}
+.fo-art-frame>img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
 .fo-art-note{position:absolute;left:22px;bottom:3px;display:flex;align-items:center;gap:9px;max-width:calc(100% - 35px);padding:13px 17px;border:1px solid var(--ink);border-radius:10px;background:#faf7ff;box-shadow:4px 5px 0 var(--ink);font-size:13px;line-height:1.6;transform:rotate(-2deg)}
 .fo-art-note svg{color:var(--violet);flex-shrink:0}
 .fo-journey-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #ded5e3;margin-bottom:68px}
