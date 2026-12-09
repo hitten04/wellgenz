@@ -12,6 +12,7 @@ import { JsonLd, breadcrumbs } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/page-seo";
 import { featureEditorial } from "@/lib/feature-editorial";
 import { productPages } from "@/lib/product-pages";
+import { featureScreens } from "@/lib/feature-screens";
 import "./detail-editorial.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,6 +43,9 @@ export default async function ProductDetail({ params }: Props) {
   const related = [productPages[(index + 1) % productPages.length], productPages[(index + 2) % productPages.length]];
   const art = artwork[slug];
   const Icon = art.icon;
+  const screens = featureScreens[slug];
+  const [mainShot, ...detailShots] = screens.screens;
+  const columns = detailShots.map(item => Math.min(1.7, Math.max(.8, item.width / item.height)).toFixed(2) + "fr").join(" ");
   return <main id="main" className="product-pages feature-editorial" data-feature={slug}>
     <ProductProgress/>
     <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Features", path: "/features" }, { name: page.name, path: `/features/${slug}` }])}/>
@@ -54,6 +58,12 @@ export default async function ProductDetail({ params }: Props) {
       <section id="feature-details" className="fd-details">
         <Reveal className="fd-section-heading"><h2>{page.summary}</h2></Reveal>
         <div className="fd-detail-rows">{page.sections.map((section,i) => <Reveal key={section.title} className={`fd-detail-row fd-detail-tone-${i}`} delay={.03*i}><div className="fd-detail-title"><span className="fd-step-number">0{i+1}</span><h3>{section.title}</h3></div><div className="fd-detail-body"><p>{section.body}</p><ul>{section.points.map(point => <li key={point}><Check size={15} aria-hidden="true"/>{point}</li>)}</ul></div></Reveal>)}</div>
+      </section>
+      <section className="fd-screens" aria-labelledby="fd-screens-title">
+        <Reveal className="fd-section-heading"><h2 id="fd-screens-title">{screens.heading[0]}<br/><em>{screens.heading[1]}</em></h2></Reveal>
+        <Reveal className="fd-screens-main"><figure className="fd-illustration fd-screen-window"><div className="fd-art-label fd-screen-bar"><span className="fd-screen-dots" aria-hidden="true"><i/><i/><i/></span><Icon size={16} strokeWidth={1.5} aria-hidden="true"/><span>{screens.path}</span></div><a className="fd-screen-zoom" href={mainShot.src} target="_blank" rel="noopener" aria-label={`Open full-size screenshot: ${mainShot.caption}`}><Image src={mainShot.src} alt={mainShot.alt} width={mainShot.width} height={mainShot.height} sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1250px) 90vw, 1120px"/></a><figcaption>{mainShot.caption}</figcaption></figure><span className="fd-art-note fd-screen-note"><Check size={15} aria-hidden="true"/>{screens.note}</span></Reveal>
+        <div className="fd-screens-details" style={{ gridTemplateColumns: columns }}>{detailShots.map((item, i) => <Reveal key={item.src} className="fd-screen-detail" delay={.06 * (i + 1)}><figure className="sk-painting fd-screen-paper"><a className="fd-screen-zoom" href={item.src} target="_blank" rel="noopener" aria-label={`Open full-size screenshot: ${item.caption}`}><Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 759px) calc(100vw - 60px), 560px"/></a><figcaption>{item.caption}</figcaption></figure></Reveal>)}</div>
+        <p className="fd-screens-source">Screens from the Wellgenz workspace, shown with sample company data.</p>
       </section>
       <section className="fd-workflow"><Reveal className="fd-section-heading"><h2>{copy.workflowHeading}</h2></Reveal><ol>{page.workflow.map((step,i) => <li key={step.title}><Reveal className="fd-workflow-card" delay={i*.07}><span>0{i+1}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowRight size={19} strokeWidth={1.4} aria-hidden="true"/></Reveal></li>)}</ol></section>
       <section className="fd-practice"><Reveal className="fd-practice-layout"><div className="fd-practice-label"><span><Icon size={29} strokeWidth={1.3} aria-hidden="true"/></span><h3>{page.useCase.team}</h3><small>Illustrative scenario</small></div><div className="fd-practice-copy"><h2>{page.useCase.title}</h2><p>{page.useCase.text}</p></div></Reveal></section>
