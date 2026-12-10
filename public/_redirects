@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects for the static export (npm run deploy).
+# Removed pages: the features overview and Contact us.
+/features      /#features    301
+/features/     /#features    301
+/contact-us    /book-a-demo  301
+/contact-us/   /book-a-demo  301

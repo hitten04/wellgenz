@@ -23,10 +23,11 @@ try {
       const ids = new Set([...body.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
       const anchors = [...body.matchAll(/href="\/?#([^"]+)"/g)].map(match => match[1]);
       for (const id of anchors) assert(ids.has(id), `Missing anchor ${id}`);
-      assert((body.match(/href="\/book-a-demo"/g) || []).length >= 5, "Book a demo links missing");
+      // Book a demo links may jump straight to the booking form (#book).
+      assert((body.match(/href="\/book-a-demo(?:#book)?"/g) || []).length >= 5, "Book a demo links missing");
       assert(!body.includes("app.wellgenz.com"), "Homepage must not link to the admin app");
     }
-    if (path === "/book-a-demo") { assert.equal((body.match(/<h1(?:\s|>)/g) || []).length, 1); assert.match(body, /id="demo-name"[^>]*required/); assert.match(body, /hire@wellgenz.com/); }
+    if (path === "/book-a-demo") { assert.equal((body.match(/<h1(?:\s|>)/g) || []).length, 1); assert.match(body, /id="demo-name"[^>]*required/); assert.match(body, /hire@wellgenz.com/); assert.match(body, /id="book"/, "Booking form anchor (#book) missing"); }
     if (["/privacy", "/terms"].includes(path)) { assert.match(body, /Draft — not yet effective/); assert.match(body, /name="robots" content="noindex/); }
     console.log(`PASS ${path}`);
   }
