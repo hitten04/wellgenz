@@ -113,7 +113,7 @@ The resume illustration contains three persistent fictional candidate cards. Eac
 
 ### Detailed product pages
 
-`/features` introduces eight statically generated pages: job management, branded career pages, applicant tracking, resume parsing, candidate scoring, candidate notes, role-based access, and hiring analytics. Each page includes detailed capabilities, a workflow, an illustrative scenario, FAQs, related features, and an application CTA. The Features header link opens the feature directory. How It Works, Why Wellgenz, and FAQs each have a dedicated page with desktop and mobile header links.
+There is no `/features` overview page (the address redirects to the homepage's features section); the header's Features menu links to eight statically generated pages: job management, branded career pages, applicant tracking, resume parsing, candidate scoring, candidate notes, role-based access, and hiring analytics. Each page includes detailed capabilities, a workflow, an illustrative scenario, FAQs, related features, and an application CTA. The Features header link opens the feature directory. How It Works, Why Wellgenz, and FAQs each have a dedicated page with desktop and mobile header links.
 
 Edit copy in `src/lib/product-pages.ts` and header links in `src/lib/site.ts`. Page-specific palettes live in `src/app/features/features.css`. Motion for React (`motion/react`) powers section entrances, staggered cards, hover feedback, and reading progress; reduced-motion preferences disable these effects. All content remains rendered and readable before JavaScript loads. Landing-page sections and their animations are unchanged.
 
@@ -123,7 +123,7 @@ Edit copy in `src/lib/product-pages.ts` and header links in `src/lib/site.ts`. P
 `/book-a-demo` asks for name, work email, phone and a message (all required), then shows the Calendly booking calendar with those details filled in.
 
 1. In Calendly, open the demo event and add two invitee questions in this order: **Phone number**, then **What would you like to see?** The page fills them through `a1` and `a2`.
-2. The booking page is `https://calendly.com/wellgenz`, set as `calendlyUrl` in `src/lib/site.ts`. To use a different page or a single event link without a code change, set `NEXT_PUBLIC_CALENDLY_URL` in the hosting build environment and rebuild. Only `https://calendly.com/...` links are accepted.
+2. The booking link is the event link `https://calendly.com/wellgenz/30min`, set as `calendlyUrl` in `src/lib/site.ts`. Use an event link, not the profile link (`https://calendly.com/wellgenz`): the event link opens straight on the date picker, while the profile link first shows a list of events. To use a different event without a code change, set `NEXT_PUBLIC_CALENDLY_URL` in the hosting build environment and rebuild. Only `https://calendly.com/...` links are accepted.
 3. If no valid link is set, step two thanks the visitor and offers a ready-made email to `hire@wellgenz.com` instead, so no request is lost.
 
 ### Contact form: Cloudflare Turnstile

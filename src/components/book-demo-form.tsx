@@ -39,10 +39,42 @@ export function BookDemoForm() {
   const [step, setStep] = useState<1 | 2>(1);
   const [details, setDetails] = useState<Details>(empty);
   const [frameSrc, setFrameSrc] = useState("");
-  const [frameHeight, setFrameHeight] = useState(700);
+  // Calendly reports its content height once loaded; until then, roughly the height of its day picker.
+  const [frameHeight, setFrameHeight] = useState(560);
   const [booked, setBooked] = useState(false);
   const stepLabel = useRef<HTMLSpanElement>(null);
   const moved = useRef(false);
+
+  // Arriving from a Book a demo link (#book): jump straight to the form, without the page-wide smooth scroll,
+  // and land again as fonts and images settle, until the visitor scrolls on their own.
+  useEffect(() => {
+    if (window.location.hash !== "#book") return;
+    let stopped = false;
+    const land = () => {
+      const form = document.getElementById("book");
+      if (stopped || !form || window.location.hash !== "#book") return;
+      // offsetTop ignores the entrance animation's transform, so the target is the form's settled position.
+      let top = 0;
+      for (let node: HTMLElement | null = form; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+      const offset = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(form).scrollMarginTop) || 0);
+      window.scrollTo({ top: Math.max(0, top - offset), behavior: "instant" });
+    };
+    const stop = () => { stopped = true; };
+    const userEvents = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    userEvents.forEach(type => window.addEventListener(type, stop, { passive: true, once: true }));
+    land();
+    const frame = requestAnimationFrame(land);
+    const timer = window.setTimeout(land, 700);
+    document.fonts?.ready.then(land);
+    if (document.readyState !== "complete") window.addEventListener("load", land, { once: true });
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      window.removeEventListener("load", land);
+      userEvents.forEach(type => window.removeEventListener(type, stop));
+    };
+  }, []);
 
   useEffect(() => {
     if (moved.current) stepLabel.current?.focus();
@@ -57,7 +89,7 @@ export function BookDemoForm() {
       if (data?.event === "calendly.event_scheduled") setBooked(true);
       if (data?.event === "calendly.page_height") {
         const height = parseInt(data.payload?.height || "", 10);
-        if (height > 400 && height < 2000) setFrameHeight(height);
+        if (height >= 360 && height < 2000) setFrameHeight(height);
       }
     }
     window.addEventListener("message", onMessage);

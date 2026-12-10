@@ -61,7 +61,7 @@ export function Header() {
           <Image src="/wellgenz-logo-transparent.png" alt="Wellgenz" width={1760} height={893} className="header-brand-image" priority />
         </Link>
         <nav aria-label="Main navigation" className="desktop-nav">
-          {headerNavigation.map(item => item.href === "/features" ? <HeaderFeatures key={item.href}/> : (
+          {headerNavigation.map(item => item.href === "/#features" ? <HeaderFeatures key={item.href}/> : (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
@@ -119,7 +119,7 @@ export function Header() {
                   }}
                   transition={{ duration: 0.2 }}
                 >
-                  {item.href === "/features" ? <HeaderFeatures mobile onNavigate={() => setOpen(false)}/> : <Link href={item.href} onClick={() => setOpen(false)}>
+                  {item.href === "/#features" ? <HeaderFeatures mobile onNavigate={() => setOpen(false)}/> : <Link href={item.href} onClick={() => setOpen(false)}>
                     {item.label}
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>}

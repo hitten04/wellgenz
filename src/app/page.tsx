@@ -128,7 +128,7 @@ export default function Home() {
     </section>
 
     <section className="section home-final-section">
-      <div className="container"><Reveal className="home-final-card"><div className="home-final-copy"><h2>Bring your next role<br/><em>into Wellgenz.</em></h2><p>Book a demo to see how Wellgenz helps your team manage vacancies, review applicants, and coordinate the next hiring actions.</p><DemoLink light/><Link href="/contact-us" className="home-final-contact">Have a question? Let’s talk<ArrowUpRight size={15} aria-hidden="true"/></Link></div><div className="home-final-art home-final-ink"><Image src="/images/possibilities-ink.webp" alt="" width={1536} height={1024} sizes="(max-width: 759px) 85vw, 45vw"/><span>Good process.<br/>Great possibilities.</span></div></Reveal></div>
+      <div className="container"><Reveal className="home-final-card"><div className="home-final-copy"><h2>Bring your next role<br/><em>into Wellgenz.</em></h2><p>Book a demo to see how Wellgenz helps your team manage vacancies, review applicants, and coordinate the next hiring actions.</p><DemoLink light/><Link href="/book-a-demo#book" className="home-final-contact">Have a question? Let’s talk<ArrowUpRight size={15} aria-hidden="true"/></Link></div><div className="home-final-art home-final-ink"><Image src="/images/possibilities-ink.webp" alt="" width={1536} height={1024} sizes="(max-width: 759px) 85vw, 45vw"/><span>Good process.<br/>Great possibilities.</span></div></Reveal></div>
     </section>
   </main></HomeMotion>;
 }

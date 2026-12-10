@@ -7,7 +7,7 @@ import { SiteLink as Link } from "./site-link";
 import { closingArt } from "@/lib/closing-art";
 import "./closing-cta.css";
 
-export function ClosingCTA({ art, title, description, secondaryHref = "/features", secondaryLabel = "Explore the toolkit" }: { art: string; title: ReactNode; description?: string; secondaryHref?: string; secondaryLabel?: string }) {
+export function ClosingCTA({ art, title, description, secondaryHref = "/#features", secondaryLabel = "Explore the toolkit" }: { art: string; title: ReactNode; description?: string; secondaryHref?: string; secondaryLabel?: string }) {
   const illustration = closingArt[art] ?? closingArt.features;
   const image = closingArt[art] ? art : "features";
   return <section className="closing-cta-section" aria-label="Your next step"><Reveal className="closing-cta"><div className="closing-cta-copy"><h2>{title}</h2>{description && <p className="closing-cta-description">{description}</p>}<div className="closing-cta-actions"><DemoLink light/><Link href={secondaryHref}>{secondaryLabel}<ArrowRight size={16} aria-hidden="true"/></Link></div></div><figure className="closing-cta-art"><Image src={`/images/cta-${image}-sketch.webp`} alt={illustration.alt} width={900} height={600} sizes="(max-width: 759px) calc(100vw - 86px), (max-width: 1250px) 43vw, 510px"/><figcaption>{illustration.caption[0]}<br/><span>{illustration.caption[1]}</span></figcaption></figure></Reveal></section>;
