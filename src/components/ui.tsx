@@ -19,8 +19,8 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   );
 }
 
-export function AppLink({
-  children = "Access Dashboard",
+export function DemoLink({
+  children = "Book a demo",
   light = false,
   className = "",
 }: {
@@ -31,7 +31,7 @@ export function AppLink({
   const reduced = useReducedMotion();
   return (
     <motion.a
-      href={site.appUrl}
+      href={site.demoPath}
       className={`button ${light ? "button-light" : "button-dark"} ${className}`}
       whileHover={reduced ? undefined : { scale: 1.025, y: -2 }}
       whileTap={reduced ? undefined : { scale: 0.97, y: 0 }}

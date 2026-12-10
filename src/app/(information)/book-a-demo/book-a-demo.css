@@ -1,0 +1,11 @@
+.demo-booking{padding-top:40px}
+.product-pages.brand-editorial .demo-booking h1{font-size:clamp(40px,3.9vw,56px)}
+.demo-step-label{outline-offset:4px}
+.demo-schedule{display:flex;flex-direction:column;gap:22px}
+.demo-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;font-size:14px;color:#6e5a7b;overflow-wrap:anywhere}
+.demo-summary strong{font-size:17px;font-weight:500;color:var(--ink)}
+.demo-calendly{display:block;width:100%;min-height:640px;border:1px solid #dcd0e4;border-radius:9px;background:var(--white)}
+.demo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px}
+.demo-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14px;color:var(--violet);cursor:pointer}
+.demo-back:hover{text-decoration:underline}
+@media(max-width:759px){.demo-booking{padding-top:10px;gap:0}.demo-booking>.be-contact-guidance{display:contents}.demo-booking>.be-contact-guidance>h1{order:1}.demo-booking>.be-contact-guidance>p{order:2}.demo-booking>.be-form-paper{order:3}.demo-booking .be-message-prompts{order:4;margin-top:40px}.demo-booking .be-direct-email{order:5}}

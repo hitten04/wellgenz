@@ -11,7 +11,7 @@ try {
     await setTimeout(100);
   }
   assert(ready, "Production server did not start");
-  for (const path of ["/", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/images/wellgenz-share-logo-v2.png", "/icon.svg"]) {
+  for (const path of ["/", "/book-a-demo", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/images/wellgenz-share-logo-v2.png", "/icon.svg"]) {
     const response = await fetch(`${origin}${path}`);
     assert.equal(response.status, 200, `${path} must return 200`);
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
@@ -23,11 +23,13 @@ try {
       const ids = new Set([...body.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
       const anchors = [...body.matchAll(/href="\/?#([^"]+)"/g)].map(match => match[1]);
       for (const id of anchors) assert(ids.has(id), `Missing anchor ${id}`);
-      assert((body.match(/href="https:\/\/app.wellgenz.com"/g) || []).length >= 5);
+      assert((body.match(/href="\/book-a-demo"/g) || []).length >= 5, "Book a demo links missing");
+      assert(!body.includes("app.wellgenz.com"), "Homepage must not link to the admin app");
     }
+    if (path === "/book-a-demo") { assert.equal((body.match(/<h1(?:\s|>)/g) || []).length, 1); assert.match(body, /id="demo-name"[^>]*required/); assert.match(body, /hire@wellgenz.com/); }
     if (["/privacy", "/terms"].includes(path)) { assert.match(body, /Draft — not yet effective/); assert.match(body, /name="robots" content="noindex/); }
     console.log(`PASS ${path}`);
   }
   assert.equal((await fetch(`${origin}/nonexistent-page`)).status, 404);
-  console.log("PASS 404 route, canonical, anchors, app links, legal draft metadata and security headers");
+  console.log("PASS 404 route, canonical, anchors, demo links, legal draft metadata and security headers");
 } finally { server.kill("SIGTERM"); }

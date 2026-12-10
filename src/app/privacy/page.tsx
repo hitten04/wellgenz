@@ -16,7 +16,7 @@ export default function Privacy() {
         <h2>1. Who we are</h2>
         <p>
           Wellgenz provides cloud-based recruitment, candidate screening, and hiring workflow software. For any questions or inquiries about our privacy practices, please contact our team at{" "}
-          <a href="mailto:privacy@wellgenz.com">privacy@wellgenz.com</a>.
+          <a href="mailto:hire@wellgenz.com">hire@wellgenz.com</a>.
         </p>
       </section>
 
@@ -101,7 +101,7 @@ export default function Privacy() {
         <h2>7. Your rights</h2>
         <p>
           Account holders can review, edit, or export their profile and workspace data at any time from Settings, or request account closure. Candidates wishing to access, rectify, or erase information held about them by one of our customers should contact that customer directly; where requests reach us, we assist in forwarding them to the relevant organisation. You may also contact our team at{" "}
-          <a href="mailto:privacy@wellgenz.com">privacy@wellgenz.com</a>.
+          <a href="mailto:hire@wellgenz.com">hire@wellgenz.com</a>.
         </p>
       </section>
 

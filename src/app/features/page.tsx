@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/page-seo";
 import Image from "next/image";
 import { SiteLink as Link } from "@/components/site-link";
 import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, ChartNoAxesCombined, Check, FileText, Globe2, KanbanSquare, NotebookPen, ShieldCheck, SlidersHorizontal, type LucideIcon } from "lucide-react";
-import { AppLink } from "@/components/ui";
+import { DemoLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ProductProgress } from "@/components/product-motion";
 import { featureEditorial } from "@/lib/feature-editorial";
@@ -28,7 +28,7 @@ export default function FeatureDirectory() {
   return <main id="main" className="product-pages feature-overview">
     <ProductProgress/>
     <section className="fo-hero"><div className="container fo-hero-grid">
-      <Reveal className="fo-hero-copy"><h1>Your hiring toolkit.<br/><em>Eight connected features.</em></h1><p className="fo-lede">Browse the core capabilities of Wellgenz recruitment software. Choose a feature to see what it does, how it works, and where it fits in your hiring process.</p><div className="fo-actions"><AppLink>Access Dashboard</AppLink><a href="#capabilities">Explore the toolkit<ArrowDown size={16} aria-hidden="true"/></a></div><p className="fo-hero-note">Eight capabilities. One recruitment journey.</p></Reveal>
+      <Reveal className="fo-hero-copy"><h1>Your hiring toolkit.<br/><em>Eight connected features.</em></h1><p className="fo-lede">Browse the core capabilities of Wellgenz recruitment software. Choose a feature to see what it does, how it works, and where it fits in your hiring process.</p><div className="fo-actions"><DemoLink/><a href="#capabilities">Explore the toolkit<ArrowDown size={16} aria-hidden="true"/></a></div><p className="fo-hero-note">Eight capabilities. One recruitment journey.</p></Reveal>
       <Reveal className="fo-hero-art"><div className="fo-art-frame"><Image src="/images/features-connected-sketch.webp" alt="Recruiters and a candidate connecting job opportunities, profiles, and conversations" width={1200} height={800} priority sizes="(max-width: 759px) 90vw, 50vw"/></div><span className="fo-art-note"><Check size={17} aria-hidden="true"/>People first. Process connected.</span></Reveal>
     </div></section>
     <div className="container">

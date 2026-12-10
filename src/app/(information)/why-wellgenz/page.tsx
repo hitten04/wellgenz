@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-seo";
 import { ArrowDown, ArrowUpRight, Check, FileText, Globe2, LockKeyhole, Mail, MessageSquare, SlidersHorizontal, UsersRound } from "lucide-react";
 import { SiteLink as Link } from "@/components/site-link";
-import { AppLink } from "@/components/ui";
+import { DemoLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ProductProgress } from "@/components/product-motion";
 import "./why-editorial.css";
@@ -33,7 +33,7 @@ function PrincipleArt({ index }: { index: number }) {
 export default function WhyWellgenz() {
   return <main id="main" className="product-pages why-editorial"><ProductProgress/>
     <section className="why-hero container">
-      <Reveal className="why-hero-copy"><h1>Recruitment with<br/><em>room for people.</em></h1><p>Choose a recruitment platform that keeps candidate information, team responsibilities, and communication in view. Wellgenz supports the administrative work while your people assess the person.</p><div className="why-hero-actions"><AppLink>Access Dashboard</AppLink><a href="#our-approach">Our approach<ArrowDown size={16} aria-hidden="true"/></a></div></Reveal>
+      <Reveal className="why-hero-copy"><h1>Recruitment with<br/><em>room for people.</em></h1><p>Choose a recruitment platform that keeps candidate information, team responsibilities, and communication in view. Wellgenz supports the administrative work while your people assess the person.</p><div className="why-hero-actions"><DemoLink/><a href="#our-approach">Our approach<ArrowDown size={16} aria-hidden="true"/></a></div></Reveal>
       <Reveal className="why-hero-art" delay={.1}><div className="why-art-stage why-art-stage-painted"><Image className="why-hero-painting" src="/images/painted/why-three-chairs.webp" alt="" width={1200} height={900} priority sizes="(max-width: 759px) min(100vw - 32px, 490px), 45vw"/></div><div className="why-art-footer"><p className="why-art-caption">Connected work.<em>Considered hiring.</em></p><ul className="why-art-notes"><li><MessageSquare size={15} aria-hidden="true"/>Better context</li><li><UsersRound size={15} aria-hidden="true"/>Human decisions</li></ul></div></Reveal>
     </section>
     <div className="container">
