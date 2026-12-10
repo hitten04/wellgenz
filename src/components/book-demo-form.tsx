@@ -82,10 +82,6 @@ export function BookDemoForm() {
       <span ref={stepLabel} tabIndex={-1} className="demo-step-label">Step {step} of 2 · {step === 1 ? "Your details" : "Pick a time"}</span>
       {step === 1 ? <UserRound size={19} strokeWidth={1.4} aria-hidden="true"/> : <CalendarDays size={19} strokeWidth={1.4} aria-hidden="true"/>}
     </div>
-    <ol className="demo-progress" aria-label="Booking progress">
-      <li aria-current={step === 1 ? "step" : undefined} className={step > 1 ? "is-done" : undefined}><span>01</span>Your details</li>
-      <li aria-current={step === 2 ? "step" : undefined}><span>02</span>Pick a time</li>
-    </ol>
 
     {step === 1 && <form className="contact-form" onSubmit={next}>
       <div className="contact-form-row">
