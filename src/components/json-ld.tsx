@@ -23,6 +23,7 @@ export const siteGraph: JsonLdData = {
       name: site.name,
       url: site.url,
       logo: { "@type": "ImageObject", url: `${site.url}/wellgenz-logo-transparent.png` },
+      sameAs: Object.values(site.socials),
       address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
     },
     {

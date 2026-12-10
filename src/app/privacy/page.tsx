@@ -116,7 +116,7 @@ export default function Privacy() {
         <h2>9. Security</h2>
         <p>
           We employ industry-standard security measures including TLS 1.2+ encryption in transit, encryption at rest, organisation-level tenant isolation, role-based permissions, signed time-limited file links, and immutable audit logging. Learn more on our{" "}
-          <Link href="/features">Features & Security</Link> page.
+          <Link href="/features/role-based-access">Role-based access</Link> page.
         </p>
       </section>
 

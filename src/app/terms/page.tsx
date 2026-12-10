@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-seo";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata("/terms");
 
@@ -47,7 +48,7 @@ export default function Terms() {
         </p>
         <p>
           Refund requests are reviewed by our team under our{" "}
-          <Link href="/contact-us">Customer Support Policy</Link>.
+          <a href={`mailto:${site.contactEmail}`}>Customer Support Policy</a>.
         </p>
       </section>
 

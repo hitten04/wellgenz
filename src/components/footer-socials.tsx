@@ -1,8 +1,9 @@
-// Replace these platform homepages with Wellgenz profile URLs when available.
+import { site } from "@/lib/site";
+
 const socials = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-  { name: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
-  { name: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
+  { name: "LinkedIn", href: site.socials.linkedin, icon: "linkedin" },
+  { name: "Instagram", href: site.socials.instagram, icon: "instagram" },
+  { name: "Facebook", href: site.socials.facebook, icon: "facebook" },
 ];
 
 function SocialIcon({ icon }: { icon: string }) {
@@ -12,5 +13,5 @@ function SocialIcon({ icon }: { icon: string }) {
 }
 
 export function FooterSocials() {
-  return <div className="footer-socials" role="group" aria-label="Social links — profile URLs pending">{socials.map(s => <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" data-placeholder="true" aria-label={`${s.name} (placeholder link; opens in a new tab)`} title={`${s.name} — profile link coming soon`}><SocialIcon icon={s.icon}/></a>)}</div>;
+  return <div className="footer-socials" role="group" aria-label="Wellgenz on social media">{socials.map(s => <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer me" aria-label={`Wellgenz on ${s.name} (opens in a new tab)`} title={`Wellgenz on ${s.name}`}><SocialIcon icon={s.icon}/></a>)}</div>;
 }

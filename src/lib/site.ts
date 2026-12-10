@@ -1,19 +1,26 @@
 export const site = {
   name: "Wellgenz",
   url: "https://wellgenz.com",
-  demoPath: "/book-a-demo",
+  // Book a demo buttons land on the booking form itself.
+  demoPath: "/book-a-demo#book",
   description: "Manage jobs, track applicants, match resumes with AI, schedule Meet or Zoom interviews, and automate hiring emails with Wellgenz recruitment software.",
   contactEmail: "hire@wellgenz.com",
-  // Calendly page for demo bookings. NEXT_PUBLIC_CALENDLY_URL overrides it at build time.
-  calendlyUrl: "https://calendly.com/wellgenz",
+  // Calendly event link for demo bookings. An event link (not the profile link) opens straight on the date picker.
+  // NEXT_PUBLIC_CALENDLY_URL overrides it at build time.
+  calendlyUrl: "https://calendly.com/wellgenz/30min",
+  // Wellgenz social profiles, used in the footer and in search-engine data (sameAs).
+  socials: {
+    linkedin: "https://www.linkedin.com/company/walltran/",
+    instagram: "https://www.instagram.com/wellgenz.hire/",
+    facebook: "https://www.facebook.com/profile.php?id=61597496994299",
+  },
 };
 export const navigation = [
-  { label: "Features", href: "/features" },
+  { label: "Features", href: "/#features" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Why Wellgenz", href: "/why-wellgenz" },
   { label: "FAQs", href: "/faqs" },
   { label: "About us", href: "/about-us" },
-  { label: "Contact us", href: "/contact-us" },
 ];
 export const faqs = [
   { question: "What is Wellgenz?", answer: "Wellgenz is an end-to-end recruitment platform for companies, HR teams, and recruiters. It brings job publishing, candidate profiles, AI-assisted matching, automatic shortlisting, Google Meet and Zoom interview scheduling, email applications, automated hiring communication, and hiring pipelines into one workspace." },
