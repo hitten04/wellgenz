@@ -4,6 +4,8 @@ export const site = {
   demoPath: "/book-a-demo",
   description: "Manage jobs, track applicants, match resumes with AI, schedule Meet or Zoom interviews, and automate hiring emails with Wellgenz recruitment software.",
   contactEmail: "hire@wellgenz.com",
+  // Calendly page for demo bookings. NEXT_PUBLIC_CALENDLY_URL overrides it at build time.
+  calendlyUrl: "https://calendly.com/wellgenz",
 };
 export const navigation = [
   { label: "Features", href: "/features" },

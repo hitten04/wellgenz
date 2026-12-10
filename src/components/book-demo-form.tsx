@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, Mail, UserRound } from "lucide-react";
 import { site } from "@/lib/site";
 
-// Set NEXT_PUBLIC_CALENDLY_URL to the event link, e.g. https://calendly.com/wellgenz/demo.
+// The Calendly page from site.ts; NEXT_PUBLIC_CALENDLY_URL can point it at another page or event link.
 const calendlyBase = (() => {
-  const value = process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || "";
+  const value = process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || site.calendlyUrl;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && (url.hostname === "calendly.com" || url.hostname.endsWith(".calendly.com")) ? url.toString() : "";
@@ -23,6 +23,9 @@ function calendlyLink(details: Details) {
   url.searchParams.set("embed_domain", window.location.hostname);
   url.searchParams.set("embed_type", "Inline");
   url.searchParams.set("hide_gdpr_banner", "1");
+  // The page already introduces the demo, so hide Calendly's own name, photo and description panel.
+  url.searchParams.set("hide_landing_page_details", "1");
+  url.searchParams.set("hide_event_type_details", "1");
   url.searchParams.set("primary_color", "7953b4");
   url.searchParams.set("name", details.name);
   url.searchParams.set("email", details.email);

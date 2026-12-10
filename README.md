@@ -123,8 +123,8 @@ Edit copy in `src/lib/product-pages.ts` and header links in `src/lib/site.ts`. P
 `/book-a-demo` asks for name, work email, phone and a message (all required), then shows the Calendly booking calendar with those details filled in.
 
 1. In Calendly, open the demo event and add two invitee questions in this order: **Phone number**, then **What would you like to see?** The page fills them through `a1` and `a2`.
-2. Set `NEXT_PUBLIC_CALENDLY_URL` to the event link (for example `https://calendly.com/wellgenz/demo`) in `.env` locally or in the hosting build environment, then rebuild. Only `https://calendly.com/...` links are accepted.
-3. Until the variable is set, step two thanks the visitor and offers a ready-made email to `hire@wellgenz.com`, so no request is lost.
+2. The booking page is `https://calendly.com/wellgenz`, set as `calendlyUrl` in `src/lib/site.ts`. To use a different page or a single event link without a code change, set `NEXT_PUBLIC_CALENDLY_URL` in the hosting build environment and rebuild. Only `https://calendly.com/...` links are accepted.
+3. If no valid link is set, step two thanks the visitor and offers a ready-made email to `hire@wellgenz.com` instead, so no request is lost.
 
 ### Contact form: Cloudflare Turnstile
 
