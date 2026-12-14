@@ -19,7 +19,12 @@ const config: NextConfig = {
                 { key: "X-Frame-Options", value: "DENY" },
                 { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
                 { key: "Strict-Transport-Security", value: "max-age=31536000" },
-                { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" },
+                // Same policy as public/_headers (Cloudflare Pages): scripts only from this site and Turnstile
+                {
+                  key: "Content-Security-Policy",
+                  value:
+                    "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests",
+                },
               ],
             },
           ];

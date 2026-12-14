@@ -11,10 +11,12 @@ try {
     await setTimeout(100);
   }
   assert(ready, "Production server did not start");
-  for (const path of ["/", "/book-a-demo", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/images/wellgenz-share-logo-v2.png", "/icon.svg"]) {
+  for (const path of ["/", "/book-a-demo", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/images/wellgenz-share-logo-v2.png", "/icon.svg", "/vendor/chatzy/widget.js"]) {
     const response = await fetch(`${origin}${path}`);
     assert.equal(response.status, 200, `${path} must return 200`);
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    // Scripts may only come from this site and Cloudflare Turnstile (SEC-005)
+    assert.match(response.headers.get("content-security-policy") || "", /script-src 'self' 'unsafe-inline' https:\/\/challenges\.cloudflare\.com;/);
     const body = path === "/images/wellgenz-share-logo-v2.png" ? new Uint8Array(await response.arrayBuffer()) : await response.text();
     if (path === "/images/wellgenz-share-logo-v2.png") assert.deepEqual(Array.from(body.slice(0, 8)), [137, 80, 78, 71, 13, 10, 26, 10]);
     if (path === "/") {
@@ -26,6 +28,8 @@ try {
       // Book a demo links may jump straight to the booking form (#book).
       assert((body.match(/href="\/book-a-demo(?:#book)?"/g) || []).length >= 5, "Book a demo links missing");
       assert(!body.includes("app.wellgenz.com"), "Homepage must not link to the admin app");
+      assert.match(body, /src="\/vendor\/chatzy\/widget\.js"/, "Chat widget must load from this site");
+      assert(!/<script[^>]+src="https?:\/\//.test(body), "No script tag may load from another site");
     }
     if (path === "/book-a-demo") { assert.equal((body.match(/<h1(?:\s|>)/g) || []).length, 1); assert.match(body, /id="demo-name"[^>]*required/); assert.match(body, /hire@wellgenz.com/); assert.match(body, /id="book"/, "Booking form anchor (#book) missing"); }
     if (["/privacy", "/terms"].includes(path)) { assert.match(body, /Draft — not yet effective/); assert.match(body, /name="robots" content="noindex/); }

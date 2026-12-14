@@ -126,6 +126,18 @@ Edit copy in `src/lib/product-pages.ts` and header links in `src/lib/site.ts`. P
 2. The booking link is the event link `https://calendly.com/wellgenz/30min`, set as `calendlyUrl` in `src/lib/site.ts`. Use an event link, not the profile link (`https://calendly.com/wellgenz`): the event link opens straight on the date picker, while the profile link first shows a list of events. To use a different event without a code change, set `NEXT_PUBLIC_CALENDLY_URL` in the hosting build environment and rebuild. Only `https://calendly.com/...` links are accepted.
 3. If no valid link is set, step two thanks the visitor and offers a ready-made email to `hire@wellgenz.com` instead, so no request is lost.
 
+### Chat widget (Chatzy)
+
+The chat widget's script and stylesheet are served from this site, in `public/vendor/chatzy/`, not from Chatzy's
+storage bucket: a change to the vendor's files can't run new code on wellgenz.com until we take it on purpose.
+`public/_headers` only lets scripts run from this site (and Cloudflare Turnstile), so the widget must stay local.
+The widget itself talks to `api.chatzy.ai` and opens `app.chatzy.ai` in a frame; the chatbot id is the
+`id` of its script tag in `src/app/layout.tsx`.
+
+To take a new widget version: download the two files from the embed code Chatzy gives you, read the diff
+(look for new hosts or script loading), replace the files in `public/vendor/chatzy/`, and check the chat on a
+preview deploy.
+
 ### Contact form: Cloudflare Turnstile
 
 1. Copy `.env.example` to `.env` and fill in `PUBLIC_TURNSTILE_SITE_KEY=` locally, or set that exact variable in your hosting provider’s build environment. `.env` is gitignored; never commit your actual configuration.

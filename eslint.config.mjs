@@ -11,5 +11,7 @@ export default defineConfig([
     "public/**/*.min.js",
     "public/three.min.js",
     "**/*.min.js",
+    // Third-party chat widget, kept byte-for-byte as the vendor ships it
+    "public/vendor/**",
   ]),
 ]);

@@ -46,9 +46,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Arm the sketchbook drawings before first paint, so they draw in instead of resetting after hydration. */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sketch-motion')}catch(e){}" }} />
-        <link rel="stylesheet" href="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb" />
+        {/* Chatzy chat widget, served from this site (public/vendor/chatzy): a copy we update on
+            purpose, so a change in the vendor's storage bucket can't run new code on wellgenz.com.
+            The script reads the chatbot id from its own id attribute. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags -- vendor stylesheet, served as-is beside its script */}
+        <link rel="stylesheet" href="/vendor/chatzy/widget.css" />
         <script
-          src="https://chatzy-kb-store.s3.amazonaws.com/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c"
+          src="/vendor/chatzy/widget.js"
           id="d016bf45-912b-411c-a34d-bf1fbab6436f"
           className="chatzy_widget_script"
           defer

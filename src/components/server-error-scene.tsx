@@ -488,7 +488,7 @@ export function ServerErrorScene({ reset }: ServerErrorSceneProps) {
     if ((window as any).THREE) {
       initScene();
     } else {
-      const existingScript = document.querySelector('script[src*="three.js"]') as HTMLScriptElement | null;
+      const existingScript = document.querySelector('script[src$="/three.min.js"]') as HTMLScriptElement | null;
       if (existingScript) {
         existingScript.addEventListener("load", () => {
           if (isMounted) initScene();
@@ -498,7 +498,7 @@ export function ServerErrorScene({ reset }: ServerErrorSceneProps) {
         }
       } else {
         const script = document.createElement("script");
-        script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+        script.src = "/three.min.js"; // three.js r128, served from this site (public/, same file as cdnjs)
         script.async = true;
         script.onload = () => {
           if (isMounted) initScene();
